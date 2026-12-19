@@ -15,58 +15,58 @@ export const topicsPart4: Topic[] = [
         'Dạng động từ theo sau một động từ, tính từ hoặc giới từ không thể dịch thuần theo nghĩa tiếng Việt mà phải căn cứ vào khung cấu trúc cố định, tân ngữ đi kèm, sắc thái chủ động hay bị động và mốc thời gian xảy ra hành động.',
       rules: [
         {
-          formula: 'V + V-ing (avoid, postpone, risk, deny, entail, anticipate, consider, appreciate)',
+          formula: 'V + V-ing (avoid, delay, enjoy, admit, finish, practice, mind)',
           explanation:
-            'Nhóm động từ chỉ sự né tránh, trì hoãn, chấp nhận rủi ro, đòi hỏi hệ quả hoặc cân nhắc luôn đi trực tiếp với danh động từ (V-ing).',
-          example: 'Expanding the transit line entails overhauling three legacy substations.',
+            'Nhóm động từ chỉ sự né tránh, trì hoãn, thừa nhận, hoàn tất hoặc đòi hỏi một hệ quả luôn đi trực tiếp với danh động từ (V-ing).',
+          example: 'She avoids driving in thick fog and enjoys sketching quiet street corners.',
         },
         {
-          formula: 'V + to V / V + O + to V (afford, strive, pledge, opt, fail, hesitate; enable/compel/urge/authorize + O + to V)',
+          formula: 'V + to V / V + O + to V (decide, promise, afford, manage, hesitate; encourage/persuade + O + to V)',
           explanation:
-            'Nhóm động từ chỉ mục tiêu, cam kết, lựa chọn hoặc tác động lên đối tượng khác dùng động từ nguyên mẫu có to; khi đổi sang bị động vẫn giữ to V (be authorized/allowed/compelled to V).',
-          example: 'The grant enabled rural clinics to upgrade their diagnostic scanners.',
+            'Nhóm động từ chỉ mục tiêu, quyết định, lựa chọn hoặc tác động lên đối tượng khác dùng động từ nguyên mẫu có to; khi đổi sang bị động vẫn giữ to V.',
+          example: 'The coach encouraged junior swimmers to pace their breathing calmly.',
         },
         {
           formula: 'allow / advise / recommend + V-ing (không tân ngữ) vs + O + to V (có tân ngữ)',
           explanation:
             'Ba động từ này đổi cấu trúc ngay khi có hoặc không có tân ngữ chỉ người đứng liền sau; ở thể bị động luôn dùng be allowed/advised/recommended to V.',
-          example: 'The archive does not allow photographing fragile manuscripts, though staff allow researchers to inspect replicas.',
+          example: 'Dentists advise brushing twice daily, and our doctor advised Minh to drink warm tea.',
         },
         {
           formula: 'Động từ đổi nghĩa: stop / remember / forget / regret / try / mean + V-ing vs + to V',
           explanation:
-            'V-ing thường gắn với hành động đã diễn ra, thói quen đang làm, thử nghiệm hoặc hệ quả kéo theo; to V gắn với mục đích, nhiệm vụ cần làm, thông báo trang trọng hoặc ý định.',
-          example: 'Coastal vessels stopped dumping waste into the bay; we regret to inform clients of the delay.',
+            'V-ing thường gắn với ký ức đã qua, thói quen đang làm, thử nghiệm hoặc hệ quả kéo theo; to V gắn với mục đích, nhiệm vụ cần nhớ làm, thông báo trang trọng hoặc ý định.',
+          example: 'Please remember to lock the side gate; I will never forget visiting Hue as a child.',
         },
         {
-          formula: 'Giới từ to + V-ing & Cụm cố định (be committed/accustomed/dedicated/used to, object to, look forward to, lead/contribute to; have difficulty / worth / it is no use / cannot help + V-ing)',
+          formula: 'Giới từ to + V-ing & Cụm cố định (look forward to, be accustomed/dedicated to; worth / it is no use / cannot help + V-ing)',
           explanation:
             'Khi "to" đóng vai trò giới từ chứ không phải dấu hiệu nguyên mẫu, động từ theo sau bắt buộc chia ở dạng V-ing; phân biệt rõ be/get used to V-ing (quen với) và used to V (đã từng).',
-          example: 'Residents strongly objected to converting the historic courtyard into a parking lot.',
+          example: 'We look forward to welcoming alumni; the botanical garden is well worth visiting.',
         },
         {
-          formula: 'Bị động & Hoàn thành (being + V3, to be + V3, to have + V3) & Động từ nguyên mẫu không to (make/let + O + V vs be made to V)',
+          formula: 'Bị động & Hoàn thành (being + V3, to be + V3, to have + V3) & make/let + O + V vs be made to V',
           explanation:
             'Dùng being + V3 hoặc to be + V3 khi chủ ngữ chịu tác động; dùng to have + V3 khi hành động xảy ra trước động từ chính; dạng bị động của make + O + V phải khôi phục to (be made to V).',
-          example: 'The ancient canal is believed to have operated over two millennia ago; contractors were made to disclose all emissions.',
+          example: 'Nobody enjoys being interrupted mid-sentence; the runner was made to restart; the stone tower is thought to have stood since 1620.',
         },
       ],
       traps: [
         {
-          trap: 'Thấy chữ "to" trong committed to, object to, contribute to, be used to liền chọn động từ nguyên mẫu V.',
-          fix: 'Thử thay cụm sau "to" bằng một danh từ (VD: object to the plan); nếu hợp nghĩa thì "to" là giới từ và bắt buộc đi với V-ing.',
+          trap: 'Thấy chữ "to" trong các cụm giới từ (look forward to, be accustomed to, lead to) liền chọn động từ nguyên mẫu V.',
+          fix: 'Thử thay cụm sau "to" bằng một danh từ (VD: look forward to the trip); nếu hợp nghĩa thì "to" là giới từ và bắt buộc đi với V-ing.',
         },
         {
-          trap: 'Chọn allow/advise + to V khi phía sau không hề có tân ngữ chỉ người.',
-          fix: 'Kiểm tra ngay sau allow/advise/recommend: không có tân ngữ thì dùng V-ing, có tân ngữ hoặc ở dạng bị động mới dùng to V.',
+          trap: 'Chọn advise/recommend/allow + to V khi phía sau không hề có tân ngữ chỉ người.',
+          fix: 'Kiểm tra ngay sau ba động từ này: không có tân ngữ thì dùng V-ing, có tân ngữ hoặc ở dạng bị động mới dùng to V.',
         },
         {
-          trap: 'Giữ nguyên động từ trần sau thể bị động be made (VD: were made disclose).',
+          trap: 'Giữ nguyên động từ trần sau thể bị động be made (VD: was made restart).',
           fix: 'Chỉ ở thể chủ động mới dùng make + O + V trần; hễ chuyển sang bị động phải viết be made + to V.',
         },
         {
           trap: 'Bỏ qua yếu tố bị động hoặc mốc thời gian quá khứ nên chọn V-ing/to V chủ động thay vì being V3, to be V3 hoặc to have V3.',
-          fix: 'Kiểm tra chủ ngữ là người thực hiện hay đối tượng chịu tác động, đồng thời soi các dấu hiệu thời gian hoàn tất trước hiện tại như "millennia ago".',
+          fix: 'Kiểm tra chủ ngữ là người thực hiện hay đối tượng chịu tác động, đồng thời soi các dấu hiệu thời gian hoàn tất trước hiện tại như "since 1620".',
         },
       ],
     },
@@ -853,58 +853,58 @@ export const topicsPart4: Topic[] = [
         'Trong đề THPT QG định dạng mới (2025-2026), câu hỏi collocation và giới từ kiểm tra khả năng kết hợp từ tự nhiên ở mức B2-C1 thay vì dịch từng chữ. Cần học theo cả khối cụm từ (động từ + danh từ, tính từ + giới từ, danh từ + giới từ) để tránh các phương án nhiễu đồng nghĩa gần.',
       rules: [
         {
-          formula: 'Verb + Noun Collocations (nhóm thách thức & cân bằng): pose a threat/risk, bridge the gap, strike a balance, take precedence over, bear responsibility for',
+          formula: 'Verb + Noun Collocations (nhóm quyết định & kết quả): draw a conclusion, set a precedent, run a risk, pay tribute to, bear fruit',
           explanation:
-            'Mỗi danh từ trừu tượng chỉ đi với một số động từ cố định; không thể tùy tiện thay bằng các động từ nghĩa tương tự như hit, put hay make.',
-          example: 'Urban planners must strike a balance between transit density and green space.',
+            'Mỗi danh từ trừu tượng chỉ đi với một động từ kết hợp tự nhiên cố định; không thể tùy tiện thay bằng các động từ nghĩa tương tự như do, hit hay put.',
+          example: 'Years of quiet mentoring finally bore fruit when the school choir won gold.',
         },
         {
-          formula: 'Verb + Noun Collocations (nhóm tác động & tiến triển): make headway, yield results, exert pressure on, gain traction, meet criteria/standards, draw attention to, raise awareness of',
+          formula: 'Verb + Noun Collocations (nhóm học thuật & sáng kiến): shed light on, launch an initiative, reap the rewards, lay the groundwork, foster innovation',
           explanation:
-            'Các cụm động từ - danh từ học thuật này xuất hiện rất dày trong đoạn văn về khoa học, kinh tế, môi trường và giáo dục.',
-          example: 'The pilot program began to yield tangible results after two quarters.',
+            'Các cụm động từ - danh từ học thuật xuất hiện rất dày trong đoạn văn về khoa học, kinh tế, môi trường và giáo dục.',
+          example: 'Recently discovered diaries shed light on how sailors navigated monsoon winds.',
         },
         {
-          formula: 'Adjective + to: susceptible to, prone to, conducive to, detrimental to',
+          formula: 'Tính từ + giới từ "to": immune to, indifferent to, parallel to, akin to, prone to',
           explanation:
-            'Bốn tính từ trọng tâm chỉ mức độ dễ bị tổn thương, dễ mắc phải, có lợi cho hoặc gây hại cho đều đi với giới từ "to" (không dùng for hay with).',
-          example: 'Chronic noise pollution is profoundly detrimental to cognitive focus.',
+            'Nhiều tính từ chỉ mức độ miễn nhiễm, thờ ơ, tương đồng hoặc tác động có lợi/gây hại trong tiếng Anh đi kèm giới từ "to" thay vì "for" hay "with".',
+          example: 'No hillside village is completely immune to sudden seasonal landslides.',
         },
         {
-          formula: 'Adjective + Preposition khác: eligible for, reliant on, devoid of, compatible with',
+          formula: 'Tính từ + giới từ khác: adept at, capable of, keen on, mindful of, exempt from, consistent with',
           explanation:
-            'Nhớ chính xác cặp giới từ đi kèm để tránh dịch sang tiếng Việt rồi chọn nhầm (VD: devoid of chứ không phải devoid without/from).',
-          example: 'The new billing software is fully compatible with legacy hospital databases.',
+            'Nhớ chính xác cặp giới từ đi kèm từng tính từ để tránh dịch sang tiếng Việt rồi chọn sai giới từ.',
+          example: 'Small cafés should be mindful of food waste and consistent with hygiene rules.',
         },
         {
-          formula: 'Noun + Preposition trọng tâm: demand for, solution to, access to, impact on',
+          formula: 'Danh từ + giới từ cố định: appetite for, remedy for, emphasis on, ban on, key to, rise in',
           explanation:
-            'Danh từ học thuật giữ nguyên giới từ cố định ngay cả khi đứng tách xa nhau bởi nhiều tính từ bổ nghĩa chen giữa.',
-          example: 'Equitable access to broadband has a measurable impact on rural entrepreneurship.',
+            'Danh từ học thuật giữ nguyên giới từ cố định của nó ngay cả khi có nhiều tính từ bổ nghĩa đứng xen giữa.',
+          example: 'The seminar placed strong emphasis on daily listening habits and pronunciation.',
         },
         {
-          formula: 'Chiến lược nhận diện nhanh trong ngữ cảnh 3-4 câu',
+          formula: 'Chiến lược nhận diện cụm từ nhanh trong đoạn 3-4 câu',
           explanation:
-            'Xác định danh từ lõi (gap, balance, precedence, headway, criteria) hoặc tính từ/danh từ đứng ngay trước chỗ trống (susceptible, conducive, devoid, demand) trước khi loại dần các động từ/giới từ nhiễu.',
-          example: 'Thấy "______ precedence over" -> chốt ngay "take"; thấy "devoid ______" -> chốt ngay "of".',
+            'Xác định danh từ lõi (hoặc tính từ/danh từ ngay trước chỗ trống), rồi đọc nghĩa tổng thể của cả câu để loại các động từ/giới từ bị dịch thô từ tiếng Việt.',
+          example: 'Thay vì dịch "làm một kết luận" (do a conclusion), chốt cụm chuẩn "draw a conclusion".',
         },
       ],
       traps: [
         {
-          trap: 'Chọn nhầm động từ đồng nghĩa theo kiểu dịch từng từ (VD: hit a balance, rise awareness, do headway, earn traction).',
-          fix: 'Học theo cụm nguyên khối: strike a balance, raise awareness, make headway, gain traction.',
+          trap: 'Chọn động từ đồng nghĩa theo kiểu dịch từng chữ từ tiếng Việt (VD: do a conclusion, make a risk, tell tribute).',
+          fix: 'Học theo cụm nguyên khối kèm ngữ cảnh: draw a conclusion, run a risk, pay tribute to.',
         },
         {
-          trap: 'Nhầm giới từ của nhóm tính từ có lợi/có hại (VD: detrimental for, conducive for, susceptible with).',
-          fix: 'Gom nhóm bốn tính từ susceptible / prone / conducive / detrimental đi chung một họ giới từ "to".',
+          trap: 'Dịch "cho / với" sang tiếng Việt rồi chọn "for / with" cho nhóm tính từ vốn đi với giới từ "to" (VD: immune with, indifferent for).',
+          fix: 'Kiểm tra kỹ nhóm tính từ chỉ mức độ nhạy cảm, ảnh hưởng, miễn nhiễm hoặc hướng tới (đa số đi với "to").',
         },
         {
-          trap: 'Dùng "without" hoặc "from" sau "devoid" do ảnh hưởng của nghĩa "thiếu, không có".',
-          fix: 'Ghi nhớ cố định devoid + of (hoàn toàn thiếu vắng cái gì), tương tự short of và full of.',
+          trap: 'Đoán sai giới từ sau tính từ mang nghĩa "thiếu / thoát khỏi / chú ý tới" (VD: mindful about, exempt of).',
+          fix: 'Ghi nhớ cặp chính xác theo cụm: mindful of, capable of, short of, exempt from.',
         },
         {
-          trap: 'Nhầm lẫn giữa ngoại động từ raise (raise awareness) và nội động từ rise.',
-          fix: 'Sau chỗ trống có tân ngữ trực tiếp "awareness" nên bắt buộc dùng ngoại động từ chuẩn collocation là raise.',
+          trap: 'Nhầm lẫn giữa ngoại động từ (có tân ngữ phía sau như lay the groundwork) và nội động từ (không có tân ngữ như lie/rise).',
+          fix: 'Nhìn ngay sau chỗ trống: nếu có danh từ làm tân ngữ trực tiếp thì loại ngay nội động từ.',
         },
       ],
     },

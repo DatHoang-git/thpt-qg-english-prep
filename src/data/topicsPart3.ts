@@ -15,46 +15,46 @@ export const topicsPart3: Topic[] = [
         'Trong đề THPT QG, câu hỏi về thì và bị động hiếm khi kiểm tra chia động từ đơn lẻ mà tập trung vào trục thời gian giữa hai hành động (hòa hợp thì), mệnh đề thời gian tương lai (không dùng will) và các cấu trúc bị động học thuật như bị động tường thuật, bị động tiếp diễn, sai khiến và bẫy nội động từ.',
       rules: [
         {
-          formula: 'S + have/has + V3  <->  over the past decade / since + mốc quá khứ',
+          formula: 'S + have/has + V3  <->  over the past few years / since + mốc quá khứ',
           explanation:
-            'Hiện tại hoàn thành diễn tả hành động bắt đầu trong quá khứ và kéo dài hoặc còn kết quả tới hiện tại; quá khứ đơn dùng với mốc đã khép lại (in 2018, last autumn).',
+            'Hiện tại hoàn thành diễn tả hành động bắt đầu trong quá khứ và kéo dài hoặc còn kết quả tới hiện tại; quá khứ đơn dùng với mốc đã khép lại (in 2019, last spring).',
           example:
-            'Coastal erosion has accelerated sharply over the past decade.',
+            'The town library has doubled its audio collection over the past five years.',
         },
         {
           formula: 'By the time + S + V(past), S + had + V3  |  By + mốc tương lai, S + will have + V3',
           explanation:
-            'Quá khứ hoàn thành nhấn mạnh hành động xảy ra trước một mốc quá khứ; tương lai hoàn thành nhấn mạnh hành động hoàn tất trước một mốc tương lai (by 2030, by the end of next year).',
+            'Quá khứ hoàn thành nhấn mạnh hành động xảy ra trước một mốc quá khứ; tương lai hoàn thành nhấn mạnh hành động hoàn tất trước một mốc tương lai (by Friday, by next autumn).',
           example:
-            'By 2030, the utility will have replaced half of its coal turbines.',
+            'By midnight, the bakers had frosted every cake; by Friday, we will have painted the studio.',
         },
         {
           formula: 'Once / As soon as / Until + S + V(present simple / present perfect), S + will + V',
           explanation:
             'Trong mệnh đề trạng ngữ chỉ thời gian hướng về tương lai, không dùng will/would; phải lùi về hiện tại đơn hoặc hiện tại hoàn thành.',
           example:
-            'Construction will resume once the environmental audit receives approval.',
+            'The orchestra will begin playing once the conductor steps onto the podium.',
         },
         {
           formula: 'Passive: be + being + V3  |  modal + be + V3  |  will have been + V3',
           explanation:
             'Xác định chủ ngữ chịu tác động và thì/động từ khuyết thiếu của câu để giữ đúng trợ động từ bị động (đang diễn ra, bắt buộc, hoàn thành).',
           example:
-            'The regional power grid is being upgraded to handle peak summer demand.',
+            'The wooden footbridge is being repainted this week and must be checked before reopening.',
         },
         {
-          formula: 'S + be + believed / expected / reported + to V / to have V3 / to have been V3',
+          formula: 'S + be + thought / said / estimated + to V / to have V3 / to have been V3',
           explanation:
             'Bị động tường thuật dùng to V cho hành động hiện tại/tương lai, và to have V3 (hoặc to have been V3 nếu bị động) khi hành động xảy ra trước thời điểm tường thuật.',
           example:
-            'A software glitch is widely believed to have triggered the outage.',
+            'An early frost is thought to have spoiled the orchard blossoms last month.',
         },
         {
           formula: 'have / get + Object (vật) + V3 (Causative Passive)',
           explanation:
             'Cấu trúc nhờ/thuê ai làm gì lên một đối tượng dùng phân từ quá khứ V3 sau tân ngữ chỉ vật hoặc đối tượng chịu tác động.',
           example:
-            'The clinic had its water filtration tanks inspected last week.',
+            'Minh had his bicycle brakes adjusted at the corner repair shop yesterday.',
         },
       ],
       traps: [
@@ -63,12 +63,12 @@ export const topicsPart3: Topic[] = [
           fix: 'Thay will bằng hiện tại đơn (hoặc hiện tại hoàn thành để nhấn mạnh sự hoàn tất trước khi hành động chính diễn ra).',
         },
         {
-          trap: 'Chia bị động cho nội động từ hoặc động từ trạng thái như occur, happen, disappear, consist of, emerge.',
-          fix: 'Các động từ không có tân ngữ trực tiếp tuyệt đối không có dạng bị động; luôn giữ thể chủ động (occurred, consists of, disappeared).',
+          trap: 'Chia bị động cho nội động từ hoặc động từ trạng thái như happen, disappear, belong to, emerge.',
+          fix: 'Các động từ không có tân ngữ trực tiếp tuyệt đối không có dạng bị động; luôn giữ thể chủ động (happened, belongs to, disappeared).',
         },
         {
-          trap: 'Nhầm to V và to have V3 trong câu bị động tường thuật (is believed to cause vs to have caused).',
-          fix: 'Đối chiếu thời gian: nếu sự việc đã xảy ra trước lúc được báo cáo/tin tưởng, bắt buộc dùng to have V3 (hoặc to have been V3).',
+          trap: 'Nhầm to V và to have V3 trong câu bị động tường thuật (is thought to spoil vs to have spoiled).',
+          fix: 'Đối chiếu thời gian: nếu sự việc đã xảy ra trước lúc được tường thuật, bắt buộc dùng to have V3 (hoặc to have been V3).',
         },
         {
           trap: 'Dùng thì quá khứ đơn khi có cụm "over the past few years / since + S + V2" hoặc dùng hiện tại hoàn thành khi có mốc quá khứ xác định.',
@@ -953,56 +953,56 @@ export const topicsPart3: Topic[] = [
           explanation:
             'Trong mệnh đề quan hệ không xác định (có dấu phẩy) hoặc ngay sau giới từ, tuyệt đối không dùng "that"; dùng "whose + N" để chỉ sở hữu cho cả người và vật.',
           example:
-            'The lab, which opened in 2022, tests coastal water samples.',
+            'The bakery, which opened last autumn, sells loaves whose crusts stay crisp.',
         },
         {
           formula: 'N(place) + where + [S + V + O đầy đủ]  vs  N(place) + which/that + [thiếu S hoặc O]',
           explanation:
             'Không nhìn thấy danh từ chỉ nơi chốn là chọn ngay "where". Nếu mệnh đề sau còn thiếu chủ ngữ hoặc tân ngữ trực tiếp của ngoại động từ, phải dùng "which/that".',
           example:
-            'The facility where they ran trials / The facility which they built.',
+            'The studio where she paints portraits / The studio which she rented last spring.',
         },
         {
-          formula: 'N + prep + which / whom  (in which, by which, through which, to which)',
+          formula: 'N + prep + which / whom  (on whom, by which, with which, for which)',
           explanation:
             'Khi giới từ đi kèm động từ, tính từ hoặc danh từ được đưa lên trước đại từ quan hệ, chỉ dùng "which" (cho vật) hoặc "whom" (cho người).',
           example:
-            'They redesigned the mechanism through which grants are distributed.',
+            'The shelter relies on neighborhood volunteers on whom elderly residents can depend.',
         },
         {
           formula: 'Clause, quantifier + of whom / of which + V',
           explanation:
-            'Để nối hai mệnh đề bằng dấu phẩy mà không mắc lỗi comma splice, phải dùng "many/most/several/none + of whom/of which", không dùng "of them".',
+            'Để nối hai mệnh đề bằng dấu phẩy mà không mắc lỗi comma splice, phải dùng "half/both/some/none + of whom/of which", không dùng "of them".',
           example:
-            'The panel reviewed forty proposals, several of which passed immediately.',
+            'The wooden shelf holds twelve mystery novels, half of which belong to my cousin.',
         },
         {
           formula: 'Main Clause, which + V(singular)',
           explanation:
             'Mệnh đề quan hệ nối cả câu dùng dấu phẩy + "which" (không dùng "that" hay "what") và động từ phía sau luôn chia số ít.',
           example:
-            'Ticket prices rose sharply, which has discouraged weekend commuters.',
+            'The ferry arrived thirty minutes early, which delighted all the tired hikers.',
         },
         {
-          formula: 'Noun Clauses: What (= the thing that)  |  That / The fact that + full clause  |  Whether (subject)  |  Whoever / Whatever',
+          formula: 'Noun Clauses: What (= the thing that)  |  That / The belief that + full clause  |  Whether (subject)  |  Whoever / Whatever',
           explanation:
             'Dùng "what" khi mệnh đề danh ngữ thiếu S/O và không có tiền ngữ; dùng "that" (liên từ) khi mệnh đề sau đã đủ thành phần; đầu câu làm chủ ngữ chỉ dùng "Whether" (không dùng "If").',
           example:
-            'What surprises analysts is the fact that rural exports doubled.',
+            'What amazed visitors was the belief that old bronze bells still chime at noon.',
         },
       ],
       traps: [
         {
-          trap: 'Thấy danh từ chỉ địa điểm (facility, coastline, city) là chọn "where" ngay mà không kiểm tra xem động từ sau có thiếu tân ngữ không.',
-          fix: 'Thử đặt lại danh từ sau động từ: "built the facility" (đủ trực tiếp -> dùng which/that), "conducted trials IN the facility" (cần giới từ -> dùng where / in which).',
+          trap: 'Thấy danh từ chỉ địa điểm (studio, village, park) là chọn "where" ngay mà không kiểm tra xem động từ sau có thiếu tân ngữ không.',
+          fix: 'Thử đặt lại danh từ sau động từ: "rented the studio" (tân ngữ trực tiếp -> dùng which/that), "paints IN the studio" (cần giới từ -> dùng where / in which).',
         },
         {
-          trap: 'Dùng "many of them / most of them" sau dấu phẩy để nối hai mệnh đề độc lập (lỗi comma splice).',
+          trap: 'Dùng "half of them / both of them" sau dấu phẩy để nối hai mệnh đề độc lập (lỗi comma splice).',
           fix: 'Nếu giữa hai mệnh đề chỉ có dấu phẩy (không có and/but hoặc dấu chấm phẩy), bắt buộc dùng "of whom" hoặc "of which".',
         },
         {
-          trap: 'Nhầm mệnh đề đồng vị danh ngữ (the hypothesis that + mệnh đề đủ) với mệnh đề quan hệ (which).',
-          fix: 'Sau các danh từ trừu tượng (fact, hypothesis, belief, assumption), nếu vế sau đã đủ chủ-vị-tân ngữ thì dùng liên từ "that", không dùng "which".',
+          trap: 'Nhầm mệnh đề đồng vị danh ngữ (the belief/rumor that + mệnh đề đủ) với mệnh đề quan hệ (which).',
+          fix: 'Sau các danh từ trừu tượng (belief, rumor, claim, assumption), nếu vế sau đã đủ chủ-vị-tân ngữ thì dùng liên từ "that", không dùng "which".',
         },
         {
           trap: 'Dùng "No matter what" làm chủ ngữ/tân ngữ thay vì "Whatever", hoặc dùng "If" đầu câu làm chủ ngữ thay vì "Whether".',
@@ -1887,52 +1887,52 @@ export const topicsPart3: Topic[] = [
           explanation:
             'Điều kiện hỗn hợp diễn tả giả thiết trái quá khứ (loại 3) dẫn tới kết quả trái hiện tại (loại 2), thường có dấu hiệu hiện tại như now, today, still.',
           example:
-            'If planners had expanded the grid earlier, outages would not occur today.',
+            'If Mai had studied French in college, she could translate this novel smoothly today.',
         },
         {
           formula: 'Inversion: Should + S + V  |  Were + S + (to V)  |  Had + S + (not) + V3',
           explanation:
             'Đảo ngữ điều kiện lược bỏ "if" và đưa trợ động từ lên đầu câu. Ở dạng phủ định đảo ngữ, "not" đứng sau chủ ngữ, không viết tắt thành Hadn\'t / Weren\'t.',
           example:
-            'Had the board not intervened, the firm would have collapsed.',
+            'Had the goalkeeper not dived left, the visiting team would have scored.',
         },
         {
           formula: 'But for / Without + Noun Phrase, S + would + V_bare / would have + V3',
           explanation:
             '"But for" và "Without" (nếu không có...) đứng trước cụm danh từ để thay thế mệnh đề điều kiện loại 2, loại 3 hoặc hỗn hợp.',
           example:
-            'Without that emergency grant, the observatory would not be open today.',
+            'Without my neighbor\'s tall ladder, we could not clean the roof gutter today.',
         },
         {
           formula: 'insist / recommend / urge / propose / vital / imperative + that + S + (should) + (not) + V_bare / be V3',
           explanation:
             'Thức giả định bắt buộc (Mandative Subjunctive) giữ động từ ở dạng nguyên mẫu không chia thì/ngôi (dù chủ ngữ là số ít hay câu ở quá khứ); bị động dùng "be + V3".',
           example:
-            'The panel urged that all raw data be disclosed immediately.',
+            'The referee insisted that every player remain seated and that all phones be muted.',
         },
         {
           formula: 'It is (high/about) time + S + V2/ed  |  would rather + S + V2 (hiện tại/tương lai) / had V3 (quá khứ)',
           explanation:
             'Khi có chủ ngữ thứ hai sau "It is high time" hoặc "would rather", động từ phải lùi thì (V2 cho hiện tại/tương lai; had V3 cho sự việc đã qua).',
           example:
-            'Residents would rather the council had consulted them last year.',
+            'It is about time we painted the wooden fence; I would rather you had called yesterday.',
         },
         {
           formula: 'wish / If only + S + V2/were (trái hiện tại)  |  S + had V3 (hối tiếc quá khứ)',
           explanation:
             'Cấu trúc ước muốn trái thực tế luôn lùi một thì so với mốc thời gian được nhắc tới trong ngữ cảnh.',
           example:
-            'Curators wish the previous administration had preserved the original blueprints.',
+            'If only we had packed raincoats before hiking up the windy ridge last Sunday.',
         },
       ],
       traps: [
         {
-          trap: 'Viết tắt phủ định trong đảo ngữ câu điều kiện (VD: Hadn\'t the board intervened...).',
-          fix: 'Trong đảo ngữ điều kiện, tuyệt đối tách riêng "not" sau chủ ngữ: "Had the board not intervened...".',
+          trap: 'Viết tắt phủ định trong đảo ngữ câu điều kiện (VD: Hadn\'t the goalkeeper dived...).',
+          fix: 'Trong đảo ngữ điều kiện, tuyệt đối tách riêng "not" sau chủ ngữ: "Had the goalkeeper not dived...".',
         },
         {
-          trap: 'Chia động từ có -s hoặc quá khứ trong thức giả định (VD: recommended that he submits / submitted).',
-          fix: 'Sau insist/recommend/urge/imperative that..., động từ luôn là V_bare (submit, be disclosed, not be released) bất kể ngôi hay thì phía trước.',
+          trap: 'Chia động từ có -s hoặc quá khứ trong thức giả định (VD: insisted that he remains / remained).',
+          fix: 'Sau insist/recommend/urge/imperative that..., động từ luôn là V_bare (remain, be muted, not be shared) bất kể ngôi hay thì phía trước.',
         },
         {
           trap: 'Nhầm điều kiện loại 3 thuần với điều kiện hỗn hợp khi thấy "If + had V3" mà bỏ qua trạng từ hiện tại "today / now / still".',

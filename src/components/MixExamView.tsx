@@ -3,6 +3,8 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   Send,
   Shuffle,
@@ -10,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { Difficulty, Question, Topic } from '../types/quiz';
 import { PassageText } from './PassageText';
+import { CardSwipeStage } from './CardSwipeStage';
 
 interface MixExamViewProps {
   questions: Question[];
@@ -655,86 +658,139 @@ export function MixExamView({
       </nav>
 
       {/* Active Question Card */}
-      <article className="rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-[0_1px_3px_rgba(28,25,23,0.03)] sm:p-7">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center rounded-md bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-[#1C1917]">
-              {levelLabel}
+      <CardSwipeStage
+        cardKey={activeQuestion.id}
+        index={safeIndex}
+        hasStack={totalCount > 1}
+        onSwipePrev={
+          safeIndex > 0
+            ? () => setCurrentIndex((prev) => Math.max(0, prev - 1))
+            : undefined
+        }
+        onSwipeNext={
+          safeIndex < totalCount - 1
+            ? () =>
+                setCurrentIndex((prev) => Math.min(totalCount - 1, prev + 1))
+            : undefined
+        }
+      >
+        <article className="rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-[0_1px_3px_rgba(28,25,23,0.03)] sm:p-7">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center rounded-md bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-[#1C1917]">
+                {levelLabel}
+              </span>
+              <span className="inline-flex items-center rounded-md border border-[#E7E5E4] bg-white px-2.5 py-0.5 text-xs text-[#57534E]">
+                {activeQuestion.theme}
+              </span>
+              <span
+                className={`inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-medium ${DIFFICULTY_STYLES[activeQuestion.difficulty]}`}
+              >
+                {activeQuestion.difficulty}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              {totalCount > 1 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setCurrentIndex((prev) => Math.max(0, prev - 1))
+                  }
+                  disabled={safeIndex === 0}
+                  aria-label="Câu trước"
+                  title="Câu trước (←)"
+                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E7E5E4] bg-[#FAF9F6] text-[#1C1917] transition-colors hover:border-stone-300 hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer"
+                >
+                  <ChevronLeft className="h-4 w-4" strokeWidth={2} />
+                </button>
+              )}
+              <span className="min-w-[4.5rem] text-center text-xs font-medium text-[#57534E] tabular-nums">
+                Câu {safeIndex + 1}/{totalCount}
+              </span>
+              {totalCount > 1 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setCurrentIndex((prev) =>
+                      Math.min(totalCount - 1, prev + 1),
+                    )
+                  }
+                  disabled={safeIndex === totalCount - 1}
+                  aria-label="Câu tiếp theo"
+                  title="Câu tiếp theo (→)"
+                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E7E5E4] bg-[#FAF9F6] text-[#1C1917] transition-colors hover:border-stone-300 hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer"
+                >
+                  <ChevronRight className="h-4 w-4" strokeWidth={2} />
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#57534E]">
+            <span>
+              {activeQuestion.vocab.length > 0
+                ? 'Bấm từ gạch chân để xem nghĩa'
+                : ''}
             </span>
-            <span className="inline-flex items-center rounded-md border border-[#E7E5E4] bg-white px-2.5 py-0.5 text-xs text-[#57534E]">
-              {activeQuestion.theme}
-            </span>
-            <span
-              className={`inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-medium ${DIFFICULTY_STYLES[activeQuestion.difficulty]}`}
-            >
-              {activeQuestion.difficulty}
+            <span className="hidden text-[11px] text-stone-400 sm:inline">
+              Phím 1-4 / A-D chọn đáp án · ← / → chuyển câu
             </span>
           </div>
 
-          <span className="text-xs font-medium text-[#57534E] tabular-nums">
-            Câu {safeIndex + 1}/{totalCount}
-          </span>
-        </div>
+          <div className="mb-6">
+            <PassageText
+              passage={activeQuestion.passage}
+              vocab={activeQuestion.vocab}
+              options={activeQuestion.options}
+              selectedIndex={null}
+              correctIndex={activeQuestion.correctIndex}
+              isSubmitted={false}
+            />
+          </div>
 
-        {activeQuestion.vocab.length > 0 && (
-          <p className="mb-3 text-xs text-[#57534E]">
-            Bấm từ gạch chân để xem nghĩa · Phím 1-4 / A-D chọn đáp án, ← / →
-            chuyển câu
-          </p>
-        )}
+          <div className="space-y-2.5" role="radiogroup" aria-label="Chọn đáp án">
+            {activeQuestion.options.map((option, idx) => {
+              const isSelected = currentSelected === idx;
 
-        <div className="mb-6">
-          <PassageText
-            passage={activeQuestion.passage}
-            vocab={activeQuestion.vocab}
-            options={activeQuestion.options}
-            selectedIndex={null}
-            correctIndex={activeQuestion.correctIndex}
-            isSubmitted={false}
-          />
-        </div>
-
-        <div className="space-y-2.5" role="radiogroup" aria-label="Chọn đáp án">
-          {activeQuestion.options.map((option, idx) => {
-            const isSelected = currentSelected === idx;
-
-            return (
-              <button
-                key={idx}
-                type="button"
-                role="radio"
-                aria-checked={isSelected}
-                onClick={() =>
-                  setSelectedAnswers((prev) => ({
-                    ...prev,
-                    [activeQuestion.id]: idx,
-                  }))
-                }
-                className={`group flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-all duration-150 cursor-pointer ${
-                  isSelected
-                    ? 'border-indigo-400 bg-indigo-50/75 text-[#1C1917]'
-                    : 'border-[#E7E5E4] bg-white text-[#1C1917] hover:border-stone-400 hover:bg-[#FAF9F6]'
-                }`}
-              >
-                <div className="flex min-w-0 items-center gap-3">
-                  <span
-                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border text-xs font-semibold transition-colors ${
-                      isSelected
-                        ? 'border-indigo-600 bg-indigo-600 text-white'
-                        : 'border-[#E7E5E4] bg-[#FAF9F6] text-[#57534E] group-hover:border-stone-300 group-hover:text-[#1C1917]'
-                    }`}
-                  >
-                    {OPTION_LETTERS[idx]}
-                  </span>
-                  <span className="text-[15px] font-medium leading-snug">
-                    {option}
-                  </span>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </article>
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  role="radio"
+                  aria-checked={isSelected}
+                  onClick={() =>
+                    setSelectedAnswers((prev) => ({
+                      ...prev,
+                      [activeQuestion.id]: idx,
+                    }))
+                  }
+                  className={`group flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-all duration-150 cursor-pointer ${
+                    isSelected
+                      ? 'border-indigo-400 bg-indigo-50/75 text-[#1C1917]'
+                      : 'border-[#E7E5E4] bg-white text-[#1C1917] hover:border-stone-400 hover:bg-[#FAF9F6]'
+                  }`}
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border text-xs font-semibold transition-colors ${
+                        isSelected
+                          ? 'border-indigo-600 bg-indigo-600 text-white'
+                          : 'border-[#E7E5E4] bg-[#FAF9F6] text-[#57534E] group-hover:border-stone-300 group-hover:text-[#1C1917]'
+                      }`}
+                    >
+                      {OPTION_LETTERS[idx]}
+                    </span>
+                    <span className="text-[15px] font-medium leading-snug">
+                      {option}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </article>
+      </CardSwipeStage>
 
       {/* Bottom Navigation */}
       <div className="mt-5 flex items-center justify-between gap-3">

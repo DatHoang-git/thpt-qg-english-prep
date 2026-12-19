@@ -1,7 +1,14 @@
 import { useEffect, type ReactNode } from 'react';
-import { CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
+import {
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  RotateCcw,
+  XCircle,
+} from 'lucide-react';
 import type { Difficulty, Question } from '../types/quiz';
 import { PassageText } from './PassageText';
+import { useCardInteractive } from './CardSwipeStage';
 
 interface QuestionCardProps {
   question: Question;
@@ -10,7 +17,9 @@ interface QuestionCardProps {
   selectedIndex: number | null;
   onSelectOption: (optionIndex: number) => void;
   onRetry: () => void;
+  onPrev?: () => void;
   onNext?: () => void;
+  onFinish?: () => void;
   topicLabel?: string;
   extraFooterAction?: ReactNode;
 }
@@ -31,14 +40,19 @@ export function QuestionCard({
   selectedIndex,
   onSelectOption,
   onRetry,
+  onPrev,
   onNext,
+  onFinish,
   topicLabel,
   extraFooterAction,
 }: QuestionCardProps) {
+  const isInteractive = useCardInteractive();
   const isSubmitted = selectedIndex !== null;
   const isCorrect = isSubmitted && selectedIndex === question.correctIndex;
 
   useEffect(() => {
+    if (!isInteractive) return;
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
 
@@ -50,6 +64,22 @@ export function QuestionCard({
           target.tagName === 'SELECT' ||
           target.isContentEditable)
       ) {
+        return;
+      }
+
+      if (event.key === 'ArrowLeft') {
+        if (onPrev) {
+          event.preventDefault();
+          onPrev();
+        }
+        return;
+      }
+
+      if (event.key === 'ArrowRight') {
+        if (onNext) {
+          event.preventDefault();
+          onNext();
+        }
         return;
       }
 
@@ -73,26 +103,24 @@ export function QuestionCard({
         return;
       }
 
-      if (!onNext) return;
+      const advance = onNext ?? onFinish;
+      if (!advance) return;
 
-      if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        onNext();
-      } else if (event.key === 'Enter') {
+      if (event.key === 'Enter') {
         const activeEl = document.activeElement;
         const isInteractiveButton =
           activeEl instanceof HTMLButtonElement && !activeEl.disabled;
         const isLink = activeEl instanceof HTMLAnchorElement;
         if (!isInteractiveButton && !isLink) {
           event.preventDefault();
-          onNext();
+          advance();
         }
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isSubmitted, onSelectOption, onNext]);
+  }, [isInteractive, isSubmitted, onSelectOption, onPrev, onNext, onFinish]);
 
   const levelLabel =
     question.level === 'warmup' ? 'Khởi động · 1 câu' : 'Ngữ cảnh · 3-4 câu';
@@ -119,16 +147,47 @@ export function QuestionCard({
           </span>
         </div>
 
-        <span className="text-xs font-medium text-[#57534E] tabular-nums">
-          Câu {questionNumber}/{totalQuestions}
-        </span>
+        <div className="flex items-center gap-1.5">
+          {totalQuestions > 1 && (
+            <button
+              type="button"
+              onClick={onPrev}
+              disabled={!onPrev}
+              aria-label="Câu trước"
+              title="Câu trước (←)"
+              className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E7E5E4] bg-[#FAF9F6] text-[#1C1917] transition-colors hover:border-stone-300 hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer"
+            >
+              <ChevronLeft className="h-4 w-4" strokeWidth={2} />
+            </button>
+          )}
+          <span className="min-w-[4.5rem] text-center text-xs font-medium text-[#57534E] tabular-nums">
+            Câu {questionNumber}/{totalQuestions}
+          </span>
+          {totalQuestions > 1 && (
+            <button
+              type="button"
+              onClick={onNext}
+              disabled={!onNext}
+              aria-label="Câu tiếp theo"
+              title="Câu tiếp theo (→)"
+              className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E7E5E4] bg-[#FAF9F6] text-[#1C1917] transition-colors hover:border-stone-300 hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-35 cursor-pointer"
+            >
+              <ChevronRight className="h-4 w-4" strokeWidth={2} />
+            </button>
+          )}
+        </div>
       </div>
 
-      {question.vocab.length > 0 && (
-        <p className="mb-3 text-xs text-[#57534E]">
-          Bấm từ gạch chân để xem nghĩa
-        </p>
-      )}
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#57534E]">
+        <span>
+          {question.vocab.length > 0 ? 'Bấm từ gạch chân để xem nghĩa' : ''}
+        </span>
+        {totalQuestions > 1 && (
+          <span className="hidden text-[11px] text-stone-400 sm:inline">
+            Phím 1-4 / A-D chọn đáp án · ← / → chuyển câu
+          </span>
+        )}
+      </div>
 
       <div className="mb-6">
         <PassageText

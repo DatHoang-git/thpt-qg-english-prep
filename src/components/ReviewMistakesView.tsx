@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, CheckCircle2 } from 'lucide-react';
 import type { Question, Topic } from '../types/quiz';
 import { QuestionCard } from './QuestionCard';
+import { CardSwipeStage } from './CardSwipeStage';
 
 interface ReviewMistakesViewProps {
   mistakeIds: string[];
@@ -184,33 +185,42 @@ export function ReviewMistakesView({
         </nav>
       )}
 
-      <QuestionCard
-        question={current.question}
-        questionNumber={safeIndex + 1}
-        totalQuestions={items.length}
-        selectedIndex={selectedIndex}
-        onSelectOption={handleSelectOption}
-        onRetry={handleRetry}
-        onNext={safeIndex < items.length - 1 ? handleNext : undefined}
-        topicLabel={`${String(current.topic.order).padStart(2, '0')} · ${current.topic.shortTitle}`}
-        extraFooterAction={
-          isAnsweredCorrectly ? (
-            <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-lg border border-emerald-200 bg-white px-3.5 py-2.5">
-              <span className="text-xs font-medium text-emerald-900">
-                Làm lại chính xác. Gỡ câu này khỏi danh sách ôn sai?
-              </span>
-              <button
-                type="button"
-                onClick={handleMarkMastered}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-emerald-700 cursor-pointer"
-              >
-                <Check className="h-3.5 w-3.5" strokeWidth={2.2} />
-                <span>Đánh dấu đã vững (gỡ khỏi danh sách)</span>
-              </button>
-            </div>
-          ) : undefined
-        }
-      />
+      <CardSwipeStage
+        cardKey={current.question.id}
+        index={safeIndex}
+        hasStack={items.length > 1}
+        onSwipePrev={safeIndex > 0 ? handlePrev : undefined}
+        onSwipeNext={safeIndex < items.length - 1 ? handleNext : undefined}
+      >
+        <QuestionCard
+          question={current.question}
+          questionNumber={safeIndex + 1}
+          totalQuestions={items.length}
+          selectedIndex={selectedIndex}
+          onSelectOption={handleSelectOption}
+          onRetry={handleRetry}
+          onPrev={safeIndex > 0 ? handlePrev : undefined}
+          onNext={safeIndex < items.length - 1 ? handleNext : undefined}
+          topicLabel={`${String(current.topic.order).padStart(2, '0')} · ${current.topic.shortTitle}`}
+          extraFooterAction={
+            isAnsweredCorrectly ? (
+              <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-lg border border-emerald-200 bg-white px-3.5 py-2.5">
+                <span className="text-xs font-medium text-emerald-900">
+                  Làm lại chính xác. Gỡ câu này khỏi danh sách ôn sai?
+                </span>
+                <button
+                  type="button"
+                  onClick={handleMarkMastered}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-emerald-700 cursor-pointer"
+                >
+                  <Check className="h-3.5 w-3.5" strokeWidth={2.2} />
+                  <span>Đánh dấu đã vững (gỡ khỏi danh sách)</span>
+                </button>
+              </div>
+            ) : undefined
+          }
+        />
+      </CardSwipeStage>
 
       {items.length > 1 && (
         <div className="mt-5 flex items-center justify-between gap-3">

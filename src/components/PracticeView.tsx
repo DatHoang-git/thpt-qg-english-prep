@@ -11,6 +11,7 @@ import type { Topic, TopicAccent } from '../types/quiz';
 import type { AnswerRecord } from '../hooks/useProgress';
 import { TheoryCard } from './TheoryCard';
 import { QuestionCard } from './QuestionCard';
+import { CardSwipeStage } from './CardSwipeStage';
 
 interface PracticeViewProps {
   topic: Topic;
@@ -359,33 +360,43 @@ export function PracticeView({
         </section>
       ) : (
         <>
-          <QuestionCard
-            question={activeQuestion}
-            questionNumber={safeIndex + 1}
-            totalQuestions={totalCount}
-            selectedIndex={displayedSelectedIndex}
-            onSelectOption={handleSelectOption}
-            onRetry={handleRetryCurrent}
-            onNext={handleGoNext}
-            extraFooterAction={
-              displayedSelectedIndex === activeQuestion.correctIndex &&
-              isInMistakes ? (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-200/80 bg-white px-3.5 py-2 text-xs">
-                  <span className="text-[#57534E]">
-                    Câu này đang có trong danh sách câu sai.
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => onClearMistake(activeQuestion.id)}
-                    className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:text-emerald-800 cursor-pointer"
-                  >
-                    <Check className="h-3.5 w-3.5" strokeWidth={2.2} />
-                    <span>Gỡ khỏi danh sách câu sai</span>
-                  </button>
-                </div>
-              ) : undefined
-            }
-          />
+          <CardSwipeStage
+            cardKey={activeQuestion.id}
+            index={safeIndex}
+            hasStack={totalCount > 1}
+            onSwipePrev={safeIndex > 0 ? handleGoPrev : undefined}
+            onSwipeNext={!isLastQuestion ? handleGoNext : undefined}
+          >
+            <QuestionCard
+              question={activeQuestion}
+              questionNumber={safeIndex + 1}
+              totalQuestions={totalCount}
+              selectedIndex={displayedSelectedIndex}
+              onSelectOption={handleSelectOption}
+              onRetry={handleRetryCurrent}
+              onPrev={safeIndex > 0 ? handleGoPrev : undefined}
+              onNext={!isLastQuestion ? handleGoNext : undefined}
+              onFinish={isLastQuestion ? handleGoNext : undefined}
+              extraFooterAction={
+                displayedSelectedIndex === activeQuestion.correctIndex &&
+                isInMistakes ? (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-200/80 bg-white px-3.5 py-2 text-xs">
+                    <span className="text-[#57534E]">
+                      Câu này đang có trong danh sách câu sai.
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onClearMistake(activeQuestion.id)}
+                      className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:text-emerald-800 cursor-pointer"
+                    >
+                      <Check className="h-3.5 w-3.5" strokeWidth={2.2} />
+                      <span>Gỡ khỏi danh sách câu sai</span>
+                    </button>
+                  </div>
+                ) : undefined
+              }
+            />
+          </CardSwipeStage>
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
             <button

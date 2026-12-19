@@ -15,54 +15,54 @@ export const topics1to7Expansion: TopicExpansion[] = [
           formula: 'OSASCOMP + Noun & ADV + ADJ + [Classifying ADJ] + Noun',
           explanation:
             'Tính từ đi theo thứ tự Opinion - Size - Age - Shape - Color - Origin - Material - Purpose; trạng từ bổ nghĩa tính từ đứng ngay trước tính từ, còn tính từ phân loại bám sát danh từ chính.',
-          example: 'an economically viable renewable energy grid',
+          example: 'a surprisingly durable handmade Japanese oak bookshelf',
         },
         {
           formula: 'Compound Hyphenated Modifiers (Number-Unit số ít / N-ADJ / Phrase-with-hyphens)',
           explanation:
-            'Tính từ ghép có gạch nối trước danh từ luôn giữ danh từ ở dạng số ít và đi thành một khối thống nhất (five-year, state-of-the-art, cost-effective, carbon-neutral).',
-          example: 'a state-of-the-art marine research vessel',
+            'Tính từ ghép có gạch nối trước danh từ luôn giữ danh từ ở dạng số ít và đi thành một khối thống nhất (ten-minute, user-friendly, hand-painted, eco-conscious).',
+          example: 'a ten-minute morning briefing; a user-friendly accounting tool',
         },
         {
           formula: 'so / too + ADJ + a/an + N(số ít) vs such + a/an + ADJ + N(số ít)',
           explanation:
             'Với so và too, tính từ đi trước mạo từ a/an rồi mới đến danh từ đếm được số ít; ngược lại such đứng trước cả cụm a/an + ADJ + N.',
-          example: 'so distinctive a roast; too steep a capital outlay; such a rare chance',
+          example: 'so fragile a porcelain vase; too lengthy a speech; such a cozy bakery',
         },
         {
           formula: 'ADJ / ADV + enough (+ to V) vs enough + (ADJ) + Noun',
           explanation:
             'enough luôn đứng sau tính từ hoặc trạng từ nhưng đứng trước danh từ (đếm được số nhiều hoặc không đếm được).',
-          example: 'compact enough to carry; enough battery capacity',
+          example: 'bright enough to read clearly; enough storage space',
         },
         {
           formula: 'something / someone / anyone / nothing + (ADV) + ADJ',
           explanation:
             'Tính từ bổ nghĩa cho đại từ bất định bắt buộc đặt ngay phía sau đại từ đó (post-positive modifier), không đặt phía trước.',
-          example: 'something genuinely practical for daily commuters',
+          example: 'something truly memorable for wedding guests',
         },
         {
           formula: 'far / much + more + ADJ + Noun',
           explanation:
             'Trạng từ nhấn mạnh so sánh (far, much, considerably) luôn đứng trước more/less rồi đến tính từ và cụm danh từ.',
-          example: 'a far more cost-effective training workflow',
+          example: 'a much more reliable overnight delivery route',
         },
       ],
       traps: [
         {
-          trap: 'Chèn tính từ miêu tả vào giữa cụm danh từ phân loại cố định hoặc dùng ADJ thay ADV trước tính từ (VD: economic viable).',
-          fix: 'Giữ nguyên khối danh từ phân loại (marine research vessel, training workflow) và dùng ADV khi bổ nghĩa cho ADJ.',
+          trap: 'Chèn tính từ miêu tả vào giữa cụm danh từ phân loại cố định hoặc dùng ADJ thay ADV trước tính từ (VD: surprising durable).',
+          fix: 'Giữ nguyên khối danh từ phân loại (morning briefing, delivery route) và dùng ADV khi bổ nghĩa cho ADJ.',
         },
         {
-          trap: 'Đặt enough trước tính từ (enough compact) hoặc chèn enough vào giữa cụm danh từ (battery enough capacity).',
+          trap: 'Đặt enough trước tính từ (enough bright) hoặc chèn enough vào giữa cụm danh từ (storage enough space).',
           fix: 'Áp dụng cặp quy tắc cứng: ADJ + enough nhưng enough + Noun.',
         },
         {
-          trap: 'Đặt mạo từ a/an trước so/too (a too steep outlay) hoặc đặt tính từ trước a/an sau such (such distinctive a roast).',
+          trap: 'Đặt mạo từ a/an trước so/too (a too lengthy speech) hoặc đặt tính từ trước a/an sau such (such cozy a bakery).',
           fix: 'Ghi nhớ hai khuôn chuẩn: so/too + ADJ + a/an + N và such + a/an + ADJ + N.',
         },
         {
-          trap: 'Đặt tính từ trước đại từ bất định (practical something) hoặc thêm -s vào danh từ trong tính từ ghép gạch nối.',
+          trap: 'Đặt tính từ trước đại từ bất định (memorable something) hoặc thêm -s vào danh từ trong tính từ ghép gạch nối (ten-minutes).',
           fix: 'Đưa tính từ ra sau something/anyone/nothing và giữ dạng số ít trong cụm gạch nối trước danh từ.',
         },
       ],
@@ -421,48 +421,48 @@ export const topics1to7Expansion: TopicExpansion[] = [
       'Mạo từ Ø / the mở rộng kết hợp hệ thống từ hạn định và lượng từ trọng tâm: other/another, few/little, each/every, the number of vs a great deal of.',
     theory: {
       summary:
-        'Ngoài phân biệt Ø (khái quát) và the (xác định), đề THPT QG khai thác sâu mạo từ với thể chế (Ø prison/hospital vs the), so sánh kép (the more..., the more...) và toàn bộ hệ từ hạn định, lượng từ theo tính đếm được và phạm vi đối tượng.',
+        'Ngoài phân biệt Ø (khái quát) và the (xác định), đề THPT QG khai thác sâu mạo từ với địa điểm chức năng (Ø hospital/college vs the), so sánh kép (the more..., the more...) và toàn bộ hệ từ hạn định, lượng từ theo tính đếm được và phạm vi đối tượng.',
       rules: [
         {
-          formula: 'Ø (khái quát, đỉnh núi đơn, by + phương tiện, in Ø nature) vs the (có cụm giới hạn, sông/dãy núi, the + ADJ)',
+          formula: 'Ø (khái quát, đỉnh núi đơn, phương tiện sau by) vs the (có cụm giới hạn, sông/dãy núi, the + ADJ)',
           explanation:
             'Danh từ trừu tượng hoặc số nhiều nói chung dùng Ø; khi có cụm giới từ, mệnh đề quan hệ hoặc tên sông/dãy núi/nhóm người thì dùng the.',
-          example: 'Ø financial literacy vs the empirical evidence gathered over a decade',
+          example: 'Ø Honesty earns trust vs the advice shared by my coach; Ø Mount Fuji vs the Danube River',
         },
         {
-          formula: 'go to Ø prison / school / hospital (đúng chức năng) vs the + địa điểm cụ thể',
+          formula: 'in / to Ø hospital / college / church (đúng chức năng) vs the + tòa nhà cụ thể',
           explanation:
-            'Không dùng mạo từ khi nói đến chức năng chính của thể chế (đi tù, đi học, nhập viện); dùng the khi đến thăm hoặc sửa chữa tòa nhà cụ thể.',
-          example: 'sentenced to Ø prison vs drove to the school on Maple Street',
+            'Không dùng mạo từ khi nói đến mục đích chính của cơ sở (nhập viện, đi học đại học); dùng the khi đến thăm hoặc sửa chữa một tòa nhà cụ thể.',
+          example: 'recovering in Ø hospital vs painting the hospital near the train station',
         },
         {
           formula: 'The + comparative ..., the + comparative ...',
           explanation:
             'Cấu trúc so sánh kép ("càng ... thì càng ...") bắt buộc có mạo từ the ở đầu cả hai vế.',
-          example: 'The more accurate the rainfall models become, the more effectively crews respond.',
+          example: 'The earlier students review their notes, the calmer they feel before exams.',
         },
         {
           formula: 'another + N(số ít) | other + N(số nhiều/KĐĐ) | the other (+ N) | others (đại từ số nhiều)',
           explanation:
             'another = một cái nữa bất kỳ; other đứng trước danh từ; others là đại từ đứng một mình thay cho other + N(số nhiều); the other chỉ phần còn lại xác định.',
-          example: 'another elective workshop; some favor parks, whereas others prefer clinics',
+          example: 'order another cup of tea; some cyclists ride solo, while others join weekend clubs',
         },
         {
           formula: 'few / a few + N(số nhiều) vs little / a little + N(không đếm được)',
           explanation:
             'few và little mang sắc thái phủ định (rất ít, không đủ); a few và a little mang sắc thái tích cực (có một ít đủ dùng).',
-          example: 'produced little real improvement (hầu như không cải thiện)',
+          example: 'had little patience left (hầu như không còn kiên nhẫn); shared a few helpful tips',
         },
         {
           formula: 'the number of + N(pl) + V(sg) | a large number of + N(pl) + V(pl) | a great deal of + N(KĐĐ) | each (2+) vs every (3+)',
           explanation:
             'Phân biệt chặt lượng từ đi với danh từ đếm được số nhiều (number of) và không đếm được (a great deal of); dùng each (không dùng every) trước of the two.',
-          example: 'a great deal of expertise; on each of the two submerged reefs',
+          example: 'requires a good deal of patience; a large number of guests arrived early; each of the two twins won a medal',
         },
       ],
       traps: [
         {
-          trap: 'Dùng "the" trước khái niệm chung (the biodiversity) hoặc dùng "a/an" trước danh từ không đếm được (an evidence).',
+          trap: 'Dùng "the" trước khái niệm chung (the honesty) hoặc dùng "a/an" trước danh từ không đếm được (an advice).',
           fix: 'Kiểm tra tính đếm được và xem danh từ có bị giới hạn ngữ cảnh hay không trước khi chọn Ø hay the.',
         },
         {
@@ -808,54 +808,54 @@ export const topics1to7Expansion: TopicExpansion[] = [
           formula: 'V-ing / V-ed + Noun & Noun + V-ing / V-ed / to V (rút gọn MĐQH)',
           explanation:
             'V-ing chỉ chủ động hoặc gây cảm giác; V-ed/V3 chỉ bị động hoặc cảm nhận cảm giác; sau the first/last/only ưu tiên to V (chủ động) hoặc to be V3 (bị động).',
-          example: 'locally sourced ingredients; the only proposal to be endorsed',
+          example: 'a fascinating novel; hand-woven bamboo baskets; the first runner to cross the finish line',
         },
         {
           formula: 'V-ing, S + V (mệnh đề phân từ chủ động đồng thời / nguyên nhân)',
           explanation:
             'Đặt V-ing ở đầu câu khi hai hành động cùng chủ ngữ S diễn ra song song hoặc nối tiếp tức thời mang nghĩa chủ động.',
-          example: 'Detecting thermal anomalies, the chip disconnects faulty cells immediately.',
+          example: 'Hearing thunder outside, Mai quickly closed all the balcony windows.',
         },
         {
           formula: 'V-ed / V3, S + V (mệnh đề phân từ bị động đầu câu)',
           explanation:
             'Dùng V-ed/V3 đầu câu khi chủ ngữ S chịu tác động hoặc ở trạng thái bị động.',
-          example: 'Carved into a sandstone cliff, the monastery draws architects worldwide.',
+          example: 'Painted in deep indigo, the wooden gate stands out along the quiet lane.',
         },
         {
           formula: 'Having + V3, S + V (phân từ hoàn thành chủ động)',
           explanation:
             'Nhấn mạnh hành động chủ động đã hoàn tất TRƯỚC hành động ở mệnh đề chính cùng chủ ngữ S.',
-          example: 'Having spent six years auditing supply chains, Linh launched her consultancy.',
+          example: 'Having finished her violin recital, Lan bowed warmly to the hall.',
         },
         {
           formula: 'Having been + V3, S + V (phân từ hoàn thành bị động)',
           explanation:
             'Nhấn mạnh hành động bị động đã xảy ra và kết thúc TRƯỚC sự việc ở mệnh đề chính.',
-          example: 'Having been severely damaged in 1998, the hall underwent a five-year restoration.',
+          example: 'Having been postponed twice due to heavy rain, the concert finally took place on Sunday.',
         },
         {
           formula: 'With + Object + V-ing / V-ed & Quy tắc khớp chủ ngữ (tránh Dangling Participle)',
           explanation:
             'Cấu trúc With + O + V-ing (chủ động) / V-ed (bị động) diễn tả bối cảnh đi kèm. Mọi mệnh đề phân từ đầu câu đều bắt buộc có chủ ngữ chính sau dấu phẩy khớp trực tiếp với tác nhân/đối tượng của phân từ.',
-          example: 'With glacial meltwater rising rapidly, towns are building retention basins.',
+          example: 'With autumn breezes blowing gently, kite flyers gathered on the hilltop.',
         },
       ],
       traps: [
         {
-          trap: 'Chọn động từ chia thì cho vị trí rút gọn mệnh đề quan hệ hoặc dùng bị động cho nội động từ (stemmed from).',
-          fix: 'Kiểm tra động từ chính của câu trước; nội động từ như stem from, arise from luôn rút gọn bằng V-ing.',
+          trap: 'Chọn động từ chia thì cho vị trí rút gọn mệnh đề quan hệ hoặc dùng bị động cho nội động từ (VD: problems arisen overnight).',
+          fix: 'Kiểm tra động từ chính của câu trước; nội động từ chỉ sự phát sinh luôn rút gọn bằng V-ing (arising overnight).',
         },
         {
-          trap: 'Lỗi phân từ treo (dangling participle): viết "Having reviewed 300 applications, the shortlist was published".',
-          fix: 'Hỏi ngay "Ai thực hiện hành động trong phân từ?" và đặt chính chủ thể đó ngay sau dấu phẩy ("the admissions committee").',
+          trap: 'Lỗi phân từ treo (dangling participle): viết "Having baked the sponge cake, the kitchen smelled wonderful".',
+          fix: 'Hỏi ngay "Ai thực hiện hành động trong phân từ?" và đặt chính chủ thể đó ngay sau dấu phẩy ("the pastry chef set the table").',
         },
         {
           trap: 'Nhầm Having + V3 (chủ động) với Having been + V3 (bị động) khi chủ ngữ đứng sau là vật chịu tác động.',
           fix: 'Kiểm tra xem chủ ngữ sau dấu phẩy tự làm hay bị làm; nếu bị tác động trước đó thì phải có "been" (Having been + V3).',
         },
         {
-          trap: 'Dùng động từ chia thì ngay sau cấu trúc "With + Object + ..." (VD: With meltwater rises).',
+          trap: 'Dùng động từ chia thì ngay sau cấu trúc "With + Object + ..." (VD: With breezes blow).',
           fix: 'Sau With + Object chỉ dùng phân từ (V-ing nếu chủ động, V-ed/V3 nếu bị động), không dùng động từ chia thì.',
         },
       ],
@@ -1191,56 +1191,56 @@ export const topics1to7Expansion: TopicExpansion[] = [
         {
           formula: 'Aux / Modal + ADV + V & V + O + ADV vs ADJ + Noun',
           explanation:
-            'Trạng từ thường đặt giữa trợ động từ/động từ khuyết thiếu và động từ chính (have dramatically improved, may freely exchange), còn tính từ đứng trước danh từ.',
-          example: 'may freely exchange raw datasets; a sharp drop in sales',
+            'Trạng từ thường đặt giữa trợ động từ/động từ khuyết thiếu và động từ chính hoặc sau động từ thường, còn tính từ đứng ngay trước danh từ.',
+          example: 'can easily verify receipts; spoke calmly; a mild autumn breeze',
         },
         {
-          formula: 'Linking Verbs (remain, prove, become, seem, appear, grow) + ADJ',
+          formula: 'Linking Verbs (remain, prove, become, seem, appear, grow, taste) + ADJ',
           explanation:
             'Động từ nối mô tả trạng thái của chủ ngữ nên theo sau là tính từ, tuyệt đối không dùng trạng từ.',
-          example: 'remain skeptical; proved remarkably beneficial',
+          example: 'The soup tasted savory; the theater hall grew quiet.',
         },
         {
           formula: 'find / consider / deem / render / make / keep + Object + ADJ',
           explanation:
             'Các động từ nhận định và gây khiến đòi hỏi tính từ làm bổ ngữ cho tân ngữ đứng ngay trước nó.',
-          example: 'render corporate databases vulnerable; make housing unaffordable',
+          example: 'The host kept the debate lively; readers found the guidebook clear.',
         },
         {
-          formula: 'Tính từ đuôi -ly (costly, timely, friendly, likely, lively, orderly)',
+          formula: 'Tính từ đuôi -ly (friendly, lively, orderly, lonely, likely)',
           explanation:
-            'Một số từ kết thúc bằng -ly là tính từ đích thực, dùng trước danh từ hoặc sau linking verbs.',
-          example: 'a timely intervention; proved far more costly',
+            'Một số từ kết thúc bằng -ly là tính từ đích thực, dùng trước danh từ hoặc sau linking verbs chứ không phải trạng từ.',
+          example: 'a friendly librarian; an orderly ticket queue',
         },
         {
-          formula: 'Cặp trạng từ dễ nhầm nghĩa (hard/hardly, close/closely, high/highly, wide/widely, late/lately, deep/deeply, free/freely)',
+          formula: 'Cặp trạng từ song sinh (không -ly vs có -ly khác nghĩa hoàn toàn)',
           explanation:
-            'Dạng không -ly và dạng có -ly mang hai nghĩa khác biệt hoàn toàn (VD: free = miễn phí vs freely = một cách tự do; deep = sâu vật lý vs deeply = sâu sắc).',
-          example: 'work hard; monitor closely; share data freely',
+            'Nhiều trạng từ ngắn và dạng thêm -ly mang hai sắc thái nghĩa khác hẳn nhau; luôn đối chiếu ngữ cảnh thay vì chọn theo thói quen đuôi -ly.',
+          example: 'dive deep (sâu vật lý) vs deeply grateful (rất biết ơn); live near vs nearly ready',
         },
         {
-          formula: 'Cặp tính từ cùng gốc dễ nhầm (Confusing Adjectives)',
+          formula: 'Cặp tính từ cùng gốc dễ nhầm hậu tố (Confusing Adjectives)',
           explanation:
-            'Phân biệt sắc bén: economic (kinh tế) vs economical (tiết kiệm); historic (bước ngoặt lịch sử) vs historical (thuộc lịch sử); considerable (đáng kể) vs considerate (chu đáo); comprehensive (toàn diện) vs comprehensible (dễ hiểu); industrial (công nghiệp) vs industrious (chăm chỉ).',
-          example: 'economical vans; historical manuscripts; industrious apprentices',
+            'Cùng một gốc từ nhưng khác hậu tố sẽ đổi hoàn toàn nghĩa; cần đọc sát văn cảnh để chọn đúng sắc thái học thuật.',
+          example: 'classic novel (kinh điển) vs classical music (nhạc cổ điển); sensible plan (hợp lý) vs sensitive skin (nhạy cảm)',
         },
       ],
       traps: [
         {
-          trap: 'Chọn trạng từ đuôi -ly ngay sau linking verbs (remain, prove) hoặc sau cấu trúc render/deem/find + O.',
-          fix: 'Kiểm tra động từ đứng trước: nếu là linking verb hoặc render/deem/make + O thì bắt buộc chọn tính từ.',
+          trap: 'Chọn trạng từ đuôi -ly ngay sau động từ nối (grew quietly) hoặc sau cấu trúc keep/find/render + O.',
+          fix: 'Kiểm tra động từ đứng trước: nếu là linking verb hoặc find/keep/render/make + O thì bắt buộc chọn tính từ.',
         },
         {
-          trap: 'Loại bỏ timely, costly, likely khỏi đáp án tính từ chỉ vì thấy đuôi -ly.',
-          fix: 'Học thuộc nhóm tính từ đuôi -ly tần suất cao (timely, costly, friendly, likely, elderly).',
+          trap: 'Loại bỏ các tính từ đuôi -ly (friendly, lively, orderly, likely) khỏi đáp án tính từ chỉ vì thấy đuôi -ly.',
+          fix: 'Kiểm tra gốc từ: Danh từ + ly thường tạo ra tính từ (friend -> friendly, order -> orderly), không phải trạng từ.',
         },
         {
-          trap: 'Chọn sai cặp tính từ cùng gốc (VD: economic thay vì economical khi nói xe tiết kiệm nhiên liệu; industrial thay vì industrious khi khen nhân viên chăm chỉ).',
-          fix: 'Dịch sát nghĩa văn cảnh trước khi chọn hậu tố: tiết kiệm = economical, dễ hiểu = comprehensible, chăm chỉ = industrious.',
+          trap: 'Chọn nhầm cặp tính từ cùng gốc do chỉ nhìn mặt chữ (VD: imaginary vs imaginative; respectful vs respectable).',
+          fix: 'Gắn mỗi hậu tố với một ví dụ ngắn (imaginative writer = sáng tạo; imaginary friend = tưởng tượng) rồi đối chiếu nghĩa câu.',
         },
         {
-          trap: 'Nhầm free (miễn phí) với freely (tự do không rào cản) hoặc hard (nỗ lực) với hardly (hầu như không).',
-          fix: 'Ghi nhớ cặp trạng từ song sinh theo collocation chuẩn: exchange freely, work hard, deeply concerned.',
+          trap: 'Nhầm cặp trạng từ không -ly và có -ly (VD: nearly = gần như, không phải khoảng cách vật lý near).',
+          fix: 'Xác định chỗ trống cần nghĩa vật lý/mức độ hay nghĩa bóng/thời gian trước khi chọn dạng có -ly hay không.',
         },
       ],
     },
@@ -1565,61 +1565,61 @@ export const topics1to7Expansion: TopicExpansion[] = [
       'Cụm động từ (phrasal verbs) 2-3 thành phần và cụm động từ đi kèm giới từ cố định (prepositional verbs) tần suất cao chuẩn B2-C1.',
     theory: {
       summary:
-        'Ngoài các phrasal verbs cốt lõi về thực thi, cắt giảm và phản ứng, đề THPT QG kiểm tra dày đặc các cụm động từ ba thành phần (live up to, make up for, keep up with) và cụm động từ giới từ học thuật (comply with, adhere to, refrain from, resort to, cater to).',
+        'Đề THPT QG kiểm tra phrasal verbs 2-3 thành phần và cụm động từ giới từ học thuật hoàn toàn trong ngữ cảnh 3-4 câu. Chìa khóa làm bài là nắm nhóm nghĩa, phân biệt nội/ngoại động từ và đọc từ khóa đồng hướng hoặc tương phản quanh chỗ trống.',
       rules: [
         {
-          formula: 'Nhóm thực thi & cắt giảm: carry out, bring about, put forward, phase out, cut back on, do away with',
+          formula: 'Nhóm triển khai, thay đổi & thu hẹp (Ngoại động từ + NP)',
           explanation:
-            'Gắn chặt với văn bản chính sách, quy hoạch và môi trường (carry out a survey, phase out coal boilers, do away with paper cards).',
-          example: 'Authorities pledged to phase out diesel buses and carry out regular audits.',
+            'Nhiều cụm động từ 2 thành phần mang nghĩa triển khai, vạch kế hoạch, thu hẹp hay loại bỏ và luôn cần tân ngữ trực tiếp phía sau.',
+          example: 'The bakery rolled out a new menu and scaled back plastic wrapping.',
         },
         {
-          formula: 'Nhóm nguyên nhân & kết cục: stem from, account for, catch on, fall through, give in to, set aside',
+          formula: 'Phân biệt Ngoại động từ (có O) vs Nội động từ (không có O)',
           explanation:
-            'Phân biệt nội động từ (catch on, fall through) và ngoại động từ nhận tân ngữ trực tiếp (account for, stem from, give in to).',
-          example: 'Delays stem from supply shortages; the payment app quickly caught on.',
+            'Một số cụm như take off (phát triển nhanh), break down (hỏng hóc), back down (rút lui) không nhận tân ngữ trực tiếp; ngược lại result in hay spring from bắt buộc có tân ngữ.',
+          example: 'Her calm style springs from daily rehearsal; the little café quickly took off.',
         },
         {
-          formula: 'Nhóm cụm 3 thành phần: live up to, make up for, keep up with, brush up on',
+          formula: 'Cụm động từ 3 thành phần (Verb + Particle + Preposition + NP/V-ing)',
           explanation:
-            'live up to (đáp ứng kỳ vọng/tiêu chuẩn), make up for (bù đắp tổn thất/thiếu hụt), keep up with (theo kịp tốc độ/xu hướng), brush up on (ôn lại kỹ năng cũ).',
-          example: 'Specialty blends helped cooperatives make up for lost export revenue.',
+            'Cụm 3 thành phần luôn giữ nguyên trật tự (không tách được) và thành phần cuối là giới từ nên theo sau là danh từ hoặc V-ing.',
+          example: 'The drama club came up against tight deadlines but stood up for fair rehearsals.',
         },
         {
-          formula: 'Nhóm tuân thủ quy định: comply with, adhere to',
+          formula: 'Động từ giới từ trang trọng chỉ sự tuân thủ & ủng hộ (V + Preposition)',
           explanation:
-            'Cả hai đều mang nghĩa tuân thủ nghiêm ngặt luật lệ, tiêu chuẩn hoặc quy trình an toàn; bắt buộc đi đúng giới từ cố định.',
-          example: 'Vessels must comply with fuel limits and adhere to logging guidelines.',
+            'Các động từ học thuật như conform to (tuân theo chuẩn mực), subscribe to (ủng hộ quan điểm), prevail over (vượt qua) luôn đi kèm giới từ cố định.',
+          example: 'All wooden toys must conform to European safety standards before export.',
         },
         {
-          formula: 'Nhóm kiềm chế & giải pháp cực chẳng đã: refrain from (+ V-ing), resort to (+ N / V-ing)',
+          formula: 'Động từ giới từ chỉ sự kiêng tránh & khởi đầu (V + Prep + V-ing / NP)',
           explanation:
-            'refrain from = tự kiềm chế không làm điều gì (thường trong quy định y tế/hàng không); resort to = buộc phải dùng đến biện pháp bất đắc dĩ hoặc tiêu cực.',
-          example: 'Patients should refrain from consuming caffeine; never resort to fabricated data.',
+            'Chú ý các giới từ from, on, to đi liền động từ: theo sau chúng bắt buộc là danh từ hoặc danh động từ (V-ing), không dùng V nguyên mẫu.',
+          example: 'Swimmers abstain from heavy meals before races and embark on gentle stretches.',
         },
         {
-          formula: 'Nhóm phục vụ & lựa chọn: cater to, opt for, take over',
+          formula: 'Chiến lược giải nhanh bằng manh mối ngữ cảnh',
           explanation:
-            'cater to (đáp ứng nhu cầu chuyên biệt của một nhóm đối tượng), opt for (lựa chọn giải pháp), take over (tiếp quản quyền kiểm soát).',
-          example: 'Flexible parks cater to both toddlers and senior walkers.',
+            'Không dịch rời từng từ (verb + giới từ); hãy xác định chiều nhân quả (Nguyên nhân -> Kết quả), thái độ câu (tích cực hay miễn cưỡng) và danh từ khóa đứng sau chỗ trống.',
+          example: 'Cụm "gradually ... old methods and replace them" gợi ý ngay nghĩa loại bỏ dần.',
         },
       ],
       traps: [
         {
-          trap: 'Nhầm hướng nhân quả giữa bring about (gây ra) và stem from (bắt nguồn từ), hoặc chọn nội động từ trước tân ngữ.',
-          fix: 'Xác định chiều Nguyên nhân -> Kết quả và kiểm tra ngay xem sau chỗ trống có tân ngữ hay không.',
+          trap: 'Đảo ngược chiều nhân quả giữa cụm chỉ "gây ra" (result in) và cụm chỉ "bắt nguồn từ" (spring from).',
+          fix: 'Kiểm tra vế trước là Nguyên nhân hay Kết quả: Cause + result in + Effect; Effect + spring from + Cause.',
         },
         {
-          trap: 'Dùng động từ nguyên mẫu sau refrain from hoặc resort to thay vì danh từ / V-ing.',
-          fix: 'Cả from và to trong hai cụm này đều là giới từ nên theo sau bắt buộc là V-ing hoặc cụm danh từ.',
+          trap: 'Chọn nội động từ (take off, break down) vào chỗ trống có cụm danh từ làm tân ngữ ngay phía sau.',
+          fix: 'Nhìn ngay sau chỗ trống: nếu có tân ngữ trực tiếp không kèm giới từ, loại ngay các nội động từ.',
         },
         {
-          trap: 'Nhầm nghĩa giữa live up to (đạt đúng kỳ vọng) và keep up with (theo kịp nhịp độ thay đổi).',
-          fix: 'Tìm danh từ chốt nghĩa phía sau: expectations/hype đi với live up to; rapid pace/trends/standards đi với keep up with.',
+          trap: 'Dùng động từ nguyên mẫu sau các cụm động từ kết thúc bằng giới từ (from, to, on, with).',
+          fix: 'Mọi giới từ (kể cả "to" trong cụm động từ giới từ) đều kéo theo danh từ hoặc V-ing.',
         },
         {
-          trap: 'Chọn resort to trong ngữ cảnh lựa chọn tích cực thông thường.',
-          fix: 'resort to luôn mang sắc thái miễn cưỡng hoặc bất đắc dĩ khi hết cách; nếu lựa chọn bình thường thì dùng opt for.',
+          trap: 'Chọn cụm mang sắc thái bất đắc dĩ/tiêu cực vào ngữ cảnh lựa chọn tích cực thông thường.',
+          fix: 'Đọc trọn 3-4 câu để bắt tông giọng của đoạn văn (khuyến khích, cảnh báo hay bắt buộc miễn cưỡng).',
         },
       ],
     },
@@ -1936,43 +1936,43 @@ export const topics1to7Expansion: TopicExpansion[] = [
       'Liên từ, trạng từ liên kết C1 và mệnh đề trạng ngữ chỉ căn cứ, đối chiếu, phạm vi, nhượng bộ và phòng ngừa (in light of, as opposed to, insofar as, no matter how, lest, even so, accordingly).',
     theory: {
       summary:
-        'Chuyên đề từ nối mở rộng kết hợp chặt logic liên câu với cấu trúc cú pháp đi sau: giới từ cụm (in light of, as opposed to, notwithstanding), liên từ mệnh đề (insofar as, no matter how, lest + giả định) và trạng từ liên kết (even so, by contrast, accordingly).',
+        'Chuyên đề từ nối mở rộng kết hợp chặt logic liên câu với cấu trúc cú pháp đi sau: cụm giới từ (dẫn cụm danh từ/V-ing), liên từ phụ thuộc (dẫn mệnh đề S + V hoặc thể giả định) và trạng từ liên kết (đứng độc lập nối giữa hai câu).',
       rules: [
         {
           formula: 'Clause, thereby + V-ing | Clause, hence + NP | Granted, S + V... Yet/However...',
           explanation:
             'thereby + V-ing và hence + NP nêu kết quả trực tiếp gọn gàng; Granted đứng đầu câu để thừa nhận một điểm trước khi phản biện bằng Yet/However.',
-          example: 'Upgraded filters cut smoke, thereby protecting nearby schools.',
+          example: 'The café switched to glass jars, thereby cutting waste; Granted, jars weigh more, yet customers love them.',
         },
         {
-          formula: 'in light of + NP ("xét theo / dựa trên") | as opposed to + NP / V-ing ("trái ngược với / thay vì")',
+          formula: 'Cụm giới từ nối: in light of / notwithstanding + NP | as opposed to + NP / V-ing | albeit + ADJ / PP',
           explanation:
-            'Cả hai là cụm giới từ đi trước danh từ hoặc V-ing (KHÔNG đi với mệnh đề chia thì); in light of nêu căn cứ quyết định, as opposed to đối chiếu trực tiếp hai đối tượng.',
-          example: 'In light of flood projections, engineers chose debate as opposed to drills.',
+            'Nhóm này KHÔNG đi với mệnh đề chia thì đầy đủ (S + V); kiểm tra xem ngay sau chỗ trống là danh từ, V-ing hay cụm tính từ/giới từ.',
+          example: 'In light of the sunny forecast, we chose hiking as opposed to indoor bowling, albeit along a muddy trail.',
         },
         {
-          formula: 'insofar as + Clause ("trong chừng mực mà") | given that / provided that + Clause',
+          formula: 'Liên từ phụ thuộc: insofar as / given that / provided that / whereas + Clause',
           explanation:
-            'insofar as giới hạn phạm vi đúng của một nhận định; given that nêu căn cứ thực tế sẵn có; provided that đặt điều kiện bắt buộc.',
-          example: 'Automated grading helps insofar as it reduces clerical scoring.',
+            'Bắt buộc theo sau là một mệnh đề đầy đủ (S + V): nêu phạm vi đúng (insofar as), căn cứ sẵn có (given that), điều kiện (provided that) hoặc đối lập (whereas).',
+          example: 'Flashcards are useful insofar as they speed up daily recall, whereas essays train deeper argument.',
         },
         {
           formula: 'No matter how + ADJ / ADV + S + V | No matter what / who + S + V',
           explanation:
             'Mệnh đề trạng ngữ nhượng bộ ("cho dù ... đến mức nào đi nữa"), bắt buộc kéo ADJ/ADV lên ngay sau No matter how.',
-          example: 'No matter how persuasive a portfolio looks, panels still test live skills.',
+          example: 'No matter how steep the mountain trail looks, experienced hikers keep a steady pace.',
         },
         {
           formula: 'lest + S + (should) + V nguyên mẫu ("kẻo mà / phòng khi")',
           explanation:
             'Liên từ C1 chỉ mục đích phòng ngừa rủi ro; mệnh đề sau lest dùng thể giả định (động từ nguyên mẫu không chia -s kể cả với chủ ngữ số ít).',
-          example: 'Archivists seal scrolls in nitrogen cases lest humidity accelerate decay.',
+          example: 'Store the wooden violin inside its case lest winter frost crack the varnish.',
         },
         {
-          formula: 'Even so, S + V | By contrast, S + V | Accordingly, S + V (hoặc Aux + accordingly + V)',
+          formula: 'Trạng từ liên kết giữa hai câu: Even so / By contrast / Conversely / Accordingly / Otherwise',
           explanation:
-            'Trạng từ liên kết mở câu mới: Even so ("dẫu vậy", nhượng bộ), By contrast ("trái lại", đối chiếu hai vế), Accordingly ("theo đó / tương ứng", hành động đáp ứng thực tế trước đó).',
-          example: 'Demand dropped sharply. Shipping lines have accordingly adjusted schedules.',
+            'Đứng sau dấu chấm hoặc dấu chấm phẩy để mở ý mới: nhượng bộ (Even so), đối chiếu hai đối tượng (By contrast/Conversely), điều chỉnh tương ứng (Accordingly), hậu quả nếu không làm (Otherwise).',
+          example: 'Concert bookings doubled overnight. The theater has accordingly added a Sunday matinee.',
         },
       ],
       traps: [
@@ -1981,16 +1981,16 @@ export const topics1to7Expansion: TopicExpansion[] = [
           fix: 'Phân loại ngay thành phần sau chỗ trống: NP/V-ing -> giới từ; S + V -> liên từ; câu độc lập có dấu phẩy -> trạng từ liên kết.',
         },
         {
-          trap: 'Thấy chủ ngữ số ít đứng sau động từ nguyên mẫu (VD: humidity accelerate) mà tưởng đề in thiếu -s.',
+          trap: 'Thấy chủ ngữ số ít đi cùng động từ nguyên mẫu (VD: winter frost crack) mà tưởng câu bị thiếu -s.',
           fix: 'Nhận diện ngay dấu hiệu thể giả định sau "lest" (lest + S + V_bare) để chọn đúng liên từ phòng ngừa.',
         },
         {
-          trap: 'Tách tính từ khỏi "No matter how" (VD: No matter how a portfolio is persuasive).',
+          trap: 'Tách tính từ khỏi "No matter how" (VD: No matter how the trail looks steep).',
           fix: 'Luôn kéo tính từ hoặc trạng từ lên sát sau "No matter how": No matter how + ADJ/ADV + S + V.',
         },
         {
-          trap: 'Nhầm Even so (nhượng bộ đồng chủ đề) với By contrast (so sánh hai đối tượng khác nhau) hoặc Accordingly (hành động tương ứng).',
-          fix: 'Đối chiếu chủ ngữ hai câu: hai đối tượng trái ngược dùng By contrast; thừa nhận rồi cảnh báo/đảo chiều dùng Even so; điều chỉnh theo tình hình dùng Accordingly.',
+          trap: 'Nhầm nhượng bộ đồng chủ đề (Even so) với so sánh hai đối tượng khác nhau (By contrast / Conversely) hay hành động tương ứng (Accordingly).',
+          fix: 'Đối chiếu chủ ngữ hai câu: hai đối tượng trái ngược dùng By contrast/Conversely; thừa nhận rồi cảnh báo/đảo chiều dùng Even so; điều chỉnh theo tình hình dùng Accordingly.',
         },
       ],
     },
@@ -2310,37 +2310,37 @@ export const topics1to7Expansion: TopicExpansion[] = [
           formula: 'Neither A nor B / Either A or B + V(theo B) & Tránh phủ định kép (not ... either)',
           explanation:
             'Động từ chia theo chủ ngữ gần nhất (B); giữ cấu trúc song song hai vế và dùng either cuối câu phủ định, còn neither/nor + Aux + S + V khi đồng tình phủ định.',
-          example: 'Neither the sensors nor the router is responding; nor does it trigger filters.',
+          example: 'Neither the cups nor the teapot is cracked; the tray was not chipped either.',
         },
         {
           formula: 'A, as well as / along with / together with B, + V(theo A)',
           explanation:
             'Cụm phụ kèm theo sau as well as, along with, together with không làm thay đổi số của chủ ngữ chính A đứng đầu câu.',
-          example: 'The chief biologist, along with four assistants, is preparing sampling gear.',
+          example: 'The head coach, along with six reserve players, is boarding the morning train.',
         },
         {
           formula: 'The number of + N(pl) + V(sg) vs A number of + N(pl) + V(pl) | V-ing Subject + V(sg)',
           explanation:
             'A number of ("nhiều") chia số nhiều; The number of ("con số") và chủ ngữ danh động từ (V-ing + tân ngữ số nhiều) luôn chia số ít.',
-          example: 'A growing number of hotels have installed filters; Integrating pavements helps drains.',
+          example: 'A number of bakeries have opened early; Cycling steep hills builds stamina.',
         },
         {
           formula: 'Not only + Aux + S + V ... but (S) also ...',
           explanation:
             'Khi Not only đứng đầu câu, mệnh đề đầu bắt buộc đảo trợ động từ lên trước chủ ngữ rồi mới đến động từ nguyên mẫu/phân từ.',
-          example: 'Not only did the cooling array cut energy use, but it also extended lifespans.',
+          example: 'Not only did the choir sing flawlessly, but they also played acoustic guitars.',
         },
         {
           formula: 'Rarely / Seldom / Never / Little + Aux + S + V',
           explanation:
             'Các trạng từ phủ định hoặc bán phủ định đặt ở đầu câu luôn kích hoạt đảo ngữ trợ động từ lên trước chủ ngữ.',
-          example: 'Seldom have economists observed such rapid adoption; Little did they suspect...',
+          example: 'Rarely have hikers seen such clear skies; Little did Sam expect the farewell party.',
         },
         {
           formula: 'Only after / Only when + [Clause/Phrase] + Aux + S + V | No sooner had S V3 than ... / Hardly had S V3 when ...',
           explanation:
             'Với Only after/when, đảo ngữ diễn ra ở MỆNH ĐỀ CHÍNH phía sau; nhớ đúng cặp No sooner ... than và Hardly/Scarcely ... when.',
-          example: 'Only after labs verified samples did officials lift the advisory.',
+          example: 'Only after the final bell rang did students close their notebooks.',
         },
       ],
       traps: [
@@ -2349,7 +2349,7 @@ export const topics1to7Expansion: TopicExpansion[] = [
           fix: 'Gạch bỏ tạm cụm phụ (along with...) và tân ngữ sau V-ing để nhìn thẳng vào chủ ngữ cốt lõi rồi mới chia động từ.',
         },
         {
-          trap: 'Đảo ngữ nhưng vẫn chia đuôi -s/-ed cho động từ chính sau did/does (VD: did the array cuts / did officials lifted).',
+          trap: 'Đảo ngữ nhưng vẫn chia đuôi -s/-ed cho động từ chính sau did/does (VD: did the choir sings / did students closed).',
           fix: 'Sau trợ động từ do/does/did luôn đưa động từ chính về dạng nguyên mẫu không chia.',
         },
         {
