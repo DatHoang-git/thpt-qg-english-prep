@@ -191,6 +191,9 @@ export function TestBankView({
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
       <section className="mb-8 max-w-2xl">
+        <p className="mb-2 inline-flex items-center rounded-full border border-[#E7E5E4] bg-white px-3 py-1 text-xs font-medium text-[#57534E]">
+          Phòng luyện đề của Thanh
+        </p>
         <h1 className="text-2xl font-bold tracking-tight text-[#1C1917] sm:text-[32px] sm:leading-tight">
           Test Bank THPT QG
         </h1>

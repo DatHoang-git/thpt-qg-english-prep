@@ -35,10 +35,10 @@ export function Header({
             <BookOpen className="h-4 w-4" strokeWidth={1.85} />
           </span>
           <span className="hidden truncate text-sm font-semibold tracking-tight text-[#1C1917] md:inline sm:text-[15px]">
-            Ôn thi Tiếng Anh THPT QG
+            Ôn thi Tiếng Anh · Thanh
           </span>
           <span className="truncate text-sm font-semibold tracking-tight text-[#1C1917] md:hidden">
-            THPT QG
+            THPT QG · Thanh
           </span>
         </button>
 

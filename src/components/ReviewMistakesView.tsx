@@ -59,8 +59,8 @@ export function ReviewMistakesView({
             Không còn câu sai nào
           </h1>
           <p className="mt-2 text-sm text-[#57534E]">
-            Bạn đã xử lý xong toàn bộ câu cần ôn lại. Quay về chọn chuyên đề để
-            luyện tiếp.
+            Tuyệt vời, Thanh đã xử lý xong toàn bộ câu cần ôn lại. Quay về chọn
+            chuyên đề để luyện tiếp nhé.
           </p>
           <button
             type="button"

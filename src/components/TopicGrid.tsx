@@ -157,6 +157,9 @@ export function TopicGrid({
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
       <section className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
+          <p className="mb-2 inline-flex items-center rounded-full border border-[#E7E5E4] bg-white px-3 py-1 text-xs font-medium text-[#57534E]">
+            Chào Thanh · Lộ trình ôn thi THPT QG
+          </p>
           <h1 className="text-2xl font-bold tracking-tight text-[#1C1917] sm:text-[32px] sm:leading-tight">
             12 chuyên đề ngữ pháp THPT QG
           </h1>

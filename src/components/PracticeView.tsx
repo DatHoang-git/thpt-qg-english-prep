@@ -322,10 +322,10 @@ export function PracticeView({
 
           <p className="mt-3 text-sm text-[#57534E]">
             {stats.wrongIndices.length === 0 && stats.answered === totalCount
-              ? 'Bạn đã hoàn thành chính xác toàn bộ câu hỏi trong chuyên đề này.'
+              ? 'Thanh đã hoàn thành chính xác toàn bộ câu hỏi trong chuyên đề này.'
               : stats.wrongIndices.length > 0
-                ? `Còn ${stats.wrongIndices.length} câu chưa đúng trong chuyên đề này.`
-                : `Bạn đã trả lời ${stats.answered}/${totalCount} câu.`}
+                ? `Còn ${stats.wrongIndices.length} câu chưa đúng trong chuyên đề này, Thanh ôn lại cho chắc nhé.`
+                : `Thanh đã trả lời ${stats.answered}/${totalCount} câu.`}
           </p>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
