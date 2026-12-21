@@ -297,6 +297,16 @@ export function ClozeTestView({
           <span className="inline-flex shrink-0 items-center rounded-md border border-[#E7E5E4] bg-white px-2 py-0.5 text-xs text-[#57534E]">
             {test.theme}
           </span>
+          {test.tier === 'advanced' && (
+            <span className="inline-flex shrink-0 items-center rounded-md border border-rose-200/80 bg-rose-50 px-2 py-0.5 text-[11px] font-medium text-rose-700">
+              Nâng cao
+            </span>
+          )}
+          {test.sourceTag && (
+            <span className="hidden shrink-0 items-center rounded-md border border-indigo-200/70 bg-indigo-50/70 px-2 py-0.5 text-[11px] font-medium text-indigo-700 sm:inline-flex">
+              {test.sourceTag}
+            </span>
+          )}
           <h1 className="truncate text-sm font-semibold text-[#1C1917] sm:text-base">
             {test.title}
           </h1>

@@ -7,6 +7,7 @@ import { CardSwipeStage } from './CardSwipeStage';
 interface ReviewMistakesViewProps {
   mistakeIds: string[];
   topics: Topic[];
+  extraQuestions?: Question[];
   onRecordAnswer: (
     questionId: string,
     selectedIndex: number,
@@ -18,12 +19,13 @@ interface ReviewMistakesViewProps {
 
 interface MistakeEntry {
   question: Question;
-  topic: Topic;
+  topic?: Topic;
 }
 
 export function ReviewMistakesView({
   mistakeIds,
   topics,
+  extraQuestions,
   onRecordAnswer,
   onClearMistake,
   onBackHome,
@@ -34,10 +36,24 @@ export function ReviewMistakesView({
   );
 
   const items = useMemo<MistakeEntry[]>(() => {
+    const topicById = new Map<string, Topic>();
     const questionLookup = new Map<string, MistakeEntry>();
+
     for (const topic of topics) {
+      topicById.set(topic.id, topic);
       for (const question of topic.questions) {
         questionLookup.set(question.id, { question, topic });
+      }
+    }
+
+    if (extraQuestions) {
+      for (const question of extraQuestions) {
+        if (!questionLookup.has(question.id)) {
+          questionLookup.set(question.id, {
+            question,
+            topic: topicById.get(question.topicId),
+          });
+        }
       }
     }
 
@@ -47,7 +63,7 @@ export function ReviewMistakesView({
       if (entry) result.push(entry);
     }
     return result;
-  }, [mistakeIds, topics]);
+  }, [mistakeIds, topics, extraQuestions]);
 
   if (items.length === 0) {
     return (
@@ -201,7 +217,15 @@ export function ReviewMistakesView({
           onRetry={handleRetry}
           onPrev={safeIndex > 0 ? handlePrev : undefined}
           onNext={safeIndex < items.length - 1 ? handleNext : undefined}
-          topicLabel={`${String(current.topic.order).padStart(2, '0')} · ${current.topic.shortTitle}`}
+          topicLabel={
+            current.topic
+              ? current.question.bank === 'hard-exam'
+                ? `${String(current.topic.order).padStart(2, '0')} · ${current.topic.shortTitle} · VDC`
+                : `${String(current.topic.order).padStart(2, '0')} · ${current.topic.shortTitle}`
+              : current.question.bank === 'hard-exam'
+                ? 'Tuyển chọn VDC'
+                : current.question.theme
+          }
           extraFooterAction={
             isAnsweredCorrectly ? (
               <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-lg border border-emerald-200 bg-white px-3.5 py-2.5">

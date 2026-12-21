@@ -1,20 +1,29 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  ALL_ARRANGEMENT_QUESTIONS,
+  ALL_CLAUSE_CLOZE_TESTS,
   ALL_CLOZE_TESTS,
+  ALL_HARD_EXAM_QUESTIONS,
   ALL_QUESTIONS,
+  ALL_READING_TESTS,
   ALL_TOPICS,
+  getClauseClozeTestById,
   getClozeTestById,
+  getReadingTestById,
   getTopicById,
 } from './data';
-import type { Question } from './types/quiz';
+import type { ArrangementSubType, Question } from './types/quiz';
 import { useProgress } from './hooks/useProgress';
 import { Header } from './components/Header';
 import { TopicGrid } from './components/TopicGrid';
 import { PracticeView } from './components/PracticeView';
 import { ReviewMistakesView } from './components/ReviewMistakesView';
-import { TestBankView } from './components/TestBankView';
+import { TestBankView, type TestBankTab } from './components/TestBankView';
 import { MixExamView } from './components/MixExamView';
 import { ClozeTestView } from './components/ClozeTestView';
+import { ArrangementView } from './components/ArrangementView';
+import { ClauseClozeView } from './components/ClauseClozeView';
+import { ReadingTestView } from './components/ReadingTestView';
 
 type AppView =
   | 'home'
@@ -28,10 +37,19 @@ type AppView =
       configKey: number;
     }
   | { type: 'cloze'; testId: string }
+  | {
+      type: 'arrangement';
+      initialSubType?: ArrangementSubType | 'all';
+      initialOnlyWeak?: boolean;
+      sessionKey: number;
+    }
+  | { type: 'clause-cloze'; testId: string }
+  | { type: 'reading'; testId: string }
   | 'mistakes';
 
 export default function App() {
   const [view, setView] = useState<AppView>('home');
+  const [testBankTab, setTestBankTab] = useState<TestBankTab>('mix');
   const {
     answers,
     mistakeIds,
@@ -74,7 +92,13 @@ export default function App() {
             ? `topic:${view.topicId}`
             : view.type === 'cloze'
               ? `cloze:${view.testId}`
-              : `mix:${view.configKey}`;
+              : view.type === 'arrangement'
+                ? `arrangement:${view.sessionKey}`
+                : view.type === 'clause-cloze'
+                  ? `clause-cloze:${view.testId}`
+                  : view.type === 'reading'
+                    ? `reading:${view.testId}`
+                    : `mix:${view.configKey}`;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -90,6 +114,16 @@ export default function App() {
       ? getClozeTestById(view.testId)
       : undefined;
 
+  const activeClauseClozeTest =
+    typeof view === 'object' && view.type === 'clause-cloze'
+      ? getClauseClozeTestById(view.testId)
+      : undefined;
+
+  const activeReadingTest =
+    typeof view === 'object' && view.type === 'reading'
+      ? getReadingTestById(view.testId)
+      : undefined;
+
   const nextClozeTest = useMemo(() => {
     if (!activeClozeTest) return undefined;
     const idx = ALL_CLOZE_TESTS.findIndex((t) => t.id === activeClozeTest.id);
@@ -97,30 +131,56 @@ export default function App() {
     return ALL_CLOZE_TESTS[idx + 1];
   }, [activeClozeTest]);
 
+  const nextClauseClozeTest = useMemo(() => {
+    if (!activeClauseClozeTest) return undefined;
+    const idx = ALL_CLAUSE_CLOZE_TESTS.findIndex(
+      (t) => t.id === activeClauseClozeTest.id,
+    );
+    if (idx === -1 || idx + 1 >= ALL_CLAUSE_CLOZE_TESTS.length)
+      return undefined;
+    return ALL_CLAUSE_CLOZE_TESTS[idx + 1];
+  }, [activeClauseClozeTest]);
+
+  const nextReadingTest = useMemo(() => {
+    if (!activeReadingTest) return undefined;
+    const idx = ALL_READING_TESTS.findIndex(
+      (t) => t.id === activeReadingTest.id,
+    );
+    if (idx === -1 || idx + 1 >= ALL_READING_TESTS.length) return undefined;
+    return ALL_READING_TESTS[idx + 1];
+  }, [activeReadingTest]);
+
   const isFallbackHome =
     view === 'home' ||
     (typeof view === 'object' && view.type === 'topic' && !activeTopic);
 
   const isFallbackTestBank =
     view === 'testbank' ||
-    (typeof view === 'object' && view.type === 'cloze' && !activeClozeTest);
+    (typeof view === 'object' && view.type === 'cloze' && !activeClozeTest) ||
+    (typeof view === 'object' &&
+      view.type === 'clause-cloze' &&
+      !activeClauseClozeTest) ||
+    (typeof view === 'object' && view.type === 'reading' && !activeReadingTest);
+
+  const isTestBankSubView =
+    typeof view === 'object' &&
+    (view.type === 'mix' ||
+      view.type === 'cloze' ||
+      view.type === 'arrangement' ||
+      view.type === 'clause-cloze' ||
+      view.type === 'reading');
 
   const activeTab: 'topics' | 'testbank' | 'mistakes' =
     view === 'mistakes'
       ? 'mistakes'
-      : isFallbackTestBank ||
-          (typeof view === 'object' &&
-            (view.type === 'mix' || view.type === 'cloze'))
+      : isFallbackTestBank || isTestBankSubView
         ? 'testbank'
         : 'topics';
 
   const showBackButton = !isFallbackHome && !isFallbackTestBank;
 
   const handleBack = () => {
-    if (
-      typeof view === 'object' &&
-      (view.type === 'mix' || view.type === 'cloze')
-    ) {
+    if (isTestBankSubView) {
       setView('testbank');
     } else {
       setView('home');
@@ -167,23 +227,49 @@ export default function App() {
 
         {isFallbackTestBank && (
           <TestBankView
+            activeTab={testBankTab}
+            onChangeTab={setTestBankTab}
             topics={ALL_TOPICS}
             allQuestions={ALL_QUESTIONS}
             clozeTests={ALL_CLOZE_TESTS}
+            arrangementQuestions={ALL_ARRANGEMENT_QUESTIONS}
+            clauseClozeTests={ALL_CLAUSE_CLOZE_TESTS}
+            readingTests={ALL_READING_TESTS}
             answers={answers}
             mistakeIds={validMistakeIds}
             clozeScores={clozeScores}
             mixHistory={mixHistory}
-            onStartMixExam={({ questions, timeLimitMinutes, label }) =>
+            onStartMixExam={({ questions, timeLimitMinutes, label }) => {
+              setTestBankTab('mix');
               setView({
                 type: 'mix',
                 questions,
                 timeLimitMinutes,
                 label,
                 configKey: Date.now(),
-              })
-            }
-            onOpenClozeTest={(testId) => setView({ type: 'cloze', testId })}
+              });
+            }}
+            onOpenClozeTest={(testId) => {
+              setTestBankTab('cloze');
+              setView({ type: 'cloze', testId });
+            }}
+            onOpenArrangement={(config) => {
+              setTestBankTab('arrangement');
+              setView({
+                type: 'arrangement',
+                initialSubType: config?.subType ?? 'all',
+                initialOnlyWeak: config?.onlyWeak ?? false,
+                sessionKey: Date.now(),
+              });
+            }}
+            onOpenClauseClozeTest={(testId) => {
+              setTestBankTab('clause-cloze');
+              setView({ type: 'clause-cloze', testId });
+            }}
+            onOpenReadingTest={(testId) => {
+              setTestBankTab('reading');
+              setView({ type: 'reading', testId });
+            }}
           />
         )}
 
@@ -218,10 +304,60 @@ export default function App() {
             />
           )}
 
+        {typeof view === 'object' && view.type === 'arrangement' && (
+          <ArrangementView
+            key={view.sessionKey}
+            questions={ALL_ARRANGEMENT_QUESTIONS}
+            answers={answers}
+            initialSubType={view.initialSubType}
+            initialOnlyWeak={view.initialOnlyWeak}
+            onRecordAnswer={recordAnswer}
+            onBackToTestBank={() => setView('testbank')}
+          />
+        )}
+
+        {typeof view === 'object' &&
+          view.type === 'clause-cloze' &&
+          activeClauseClozeTest && (
+            <ClauseClozeView
+              key={activeClauseClozeTest.id}
+              test={activeClauseClozeTest}
+              hasNextTest={Boolean(nextClauseClozeTest)}
+              onRecordClozeResult={recordClozeResult}
+              onNextTest={() => {
+                if (nextClauseClozeTest) {
+                  setView({
+                    type: 'clause-cloze',
+                    testId: nextClauseClozeTest.id,
+                  });
+                }
+              }}
+              onBackToTestBank={() => setView('testbank')}
+            />
+          )}
+
+        {typeof view === 'object' &&
+          view.type === 'reading' &&
+          activeReadingTest && (
+            <ReadingTestView
+              key={activeReadingTest.id}
+              test={activeReadingTest}
+              hasNextTest={Boolean(nextReadingTest)}
+              onRecordClozeResult={recordClozeResult}
+              onNextTest={() => {
+                if (nextReadingTest) {
+                  setView({ type: 'reading', testId: nextReadingTest.id });
+                }
+              }}
+              onBackToTestBank={() => setView('testbank')}
+            />
+          )}
+
         {view === 'mistakes' && (
           <ReviewMistakesView
             mistakeIds={validMistakeIds}
             topics={ALL_TOPICS}
+            extraQuestions={ALL_HARD_EXAM_QUESTIONS}
             onRecordAnswer={recordAnswer}
             onClearMistake={clearMistake}
             onBackHome={() => setView('home')}
