@@ -54,6 +54,10 @@ const p23 = loadTsModule('src/data/thptFormatPart2And3.ts');
 const arrangementQuestions = p23.ARRANGEMENT_QUESTIONS || [];
 const clauseClozeTests = p23.CLAUSE_CLOZE_TESTS || [];
 const readingTests = loadTsModule('src/data/readingTests.ts').READING_TESTS || [];
+const fullMockExams = [
+  loadTsModule('src/data/fullMockExam01.ts').FULL_MOCK_EXAM_01,
+  loadTsModule('src/data/fullMockExam02.ts').FULL_MOCK_EXAM_02,
+].filter(Boolean);
 
 const expansionMap = new Map(expansions.map((e) => [e.topicId, e]));
 const coreTopics = [...part1, ...part2].map((topic) => {
@@ -373,16 +377,113 @@ console.log(
   `Part 4 Reading Tests: ${readingTests.length} tests (${totalReadingQuestions} Qs) | keys A/B/C/D = ${readingKeyCounts.join('/')}`,
 );
 
+// 7. Validate Full 40-Q Mock Exams (2 exams x 40 = 80 Qs)
+if (fullMockExams.length !== 2) {
+  errors.push(`Expected 2 full mock exams, found ${fullMockExams.length}`);
+}
+let totalFullExamQuestions = 0;
+for (const exam of fullMockExams) {
+  if (seenIds.has(exam.id)) errors.push(`[${exam.id}] Duplicate full exam ID`);
+  seenIds.add(exam.id);
+  checkNoEmDash(exam.id, exam);
+  const examKeys = [0, 0, 0, 0];
+
+  for (const part of [exam.part1Ad, exam.part1Leaflet]) {
+    for (let n = 1; n <= 6; n++) {
+      if (part.passage.split(`___(${n})___`).length - 1 !== 1) {
+        errors.push(`[${exam.id}/${part.id}] Missing marker ___(${n})___`);
+      }
+    }
+    checkVocabSymmetry(`${exam.id}/${part.id}`, part.passage, part.vocab, errors);
+    for (const q of part.questions) {
+      totalFullExamQuestions++;
+      examKeys[q.correctIndex]++;
+    }
+  }
+
+  if (exam.part2Arrangement.length !== 5) {
+    errors.push(`[${exam.id}] Expected 5 arrangement Qs`);
+  }
+  for (const q of exam.part2Arrangement) {
+    totalFullExamQuestions++;
+    examKeys[q.correctIndex]++;
+    const expectedLabels = q.items.map((it) => it.label).sort().join('-');
+    for (const opt of q.options) {
+      if (opt.split('-').map((s) => s.trim()).sort().join('-') !== expectedLabels) {
+        errors.push(`[${exam.id}/${q.id}] Invalid arrangement option "${opt}"`);
+      }
+    }
+    checkVocabSymmetry(
+      `${exam.id}/${q.id}`,
+      q.items.map((it) => it.text).join(' '),
+      q.vocab,
+      errors,
+    );
+  }
+
+  for (let n = 1; n <= 5; n++) {
+    if (exam.part3ClauseCloze.passage.split(`___(${n})___`).length - 1 !== 1) {
+      errors.push(`[${exam.id}/part3] Missing marker ___(${n})___`);
+    }
+  }
+  checkVocabSymmetry(
+    `${exam.id}/part3`,
+    exam.part3ClauseCloze.passage,
+    exam.part3ClauseCloze.vocab,
+    errors,
+  );
+  for (const q of exam.part3ClauseCloze.questions) {
+    totalFullExamQuestions++;
+    examKeys[q.correctIndex]++;
+  }
+
+  for (const [label, rTest, expectedCount] of [
+    ['read8', exam.part4Reading8, 8],
+    ['read10', exam.part4Reading10, 10],
+  ]) {
+    if (rTest.questions.length !== expectedCount) {
+      errors.push(`[${exam.id}/${label}] Expected ${expectedCount} Qs`);
+    }
+    if (!/\{\{[^}]+\}\}/.test(rTest.passage)) {
+      errors.push(`[${exam.id}/${label}] Missing {{underlined sentence}}`);
+    }
+    if (expectedCount === 10) {
+      for (const mk of ['[I]', '[II]', '[III]', '[IV]']) {
+        if (!rTest.passage.includes(mk)) {
+          errors.push(`[${exam.id}/${label}] Missing ${mk}`);
+        }
+      }
+    }
+    const vocabLower = new Set((rTest.vocab || []).map((v) => v.match.toLowerCase()));
+    for (const q of rTest.questions) {
+      totalFullExamQuestions++;
+      examKeys[q.correctIndex]++;
+      if (q.questionType === 'vocab-closest' || q.questionType === 'vocab-opposite') {
+        const m = q.prompt.match(/'([^']+)'/);
+        if (m && vocabLower.has(m[1].toLowerCase())) {
+          errors.push(`[${exam.id}/${label}#${q.number}] Tested vocab "${m[1]}" leaked!`);
+        }
+      }
+    }
+    checkVocabSymmetry(`${exam.id}/${label}`, rTest.passage, rTest.vocab, errors);
+  }
+
+  console.log(
+    `Full Exam (${exam.id}): 40 Qs | keys A/B/C/D = ${examKeys.join('/')}`,
+  );
+}
+
 const grandTotal =
   totalTopicQuestions +
   hardQuestions.length +
   totalClozeQuestions +
   arrangementQuestions.length +
   totalClauseQuestions +
-  totalReadingQuestions;
+  totalReadingQuestions +
+  totalFullExamQuestions;
 
 console.log(
-  `\nGRAND TOTAL: ${grandTotal} unique questions (240 topics + 36 VDC + 96 Part-1 Cloze + 20 Part-2 Arrangement + 30 Part-3 Clause Cloze + 36 Part-4 Reading)`,
+  `\nGRAND TOTAL: ${grandTotal} unique questions (240 topics + 36 VDC + 96 Part-1 Cloze + 20 Part-2 Arrangement + 30 Part-3 Clause Cloze + 36 Part-4 Reading + ${totalFullExamQuestions} Full 40-Q Exams)`,
 );
 
 if (warnings.length) {

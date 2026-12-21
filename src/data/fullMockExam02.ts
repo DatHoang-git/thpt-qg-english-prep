@@ -16,7 +16,7 @@ import type { FullMockExam } from '../types/quiz';
 export const FULL_MOCK_EXAM_02: FullMockExam = {
   id: 'full-exam-02',
   order: 2,
-  title: 'Đề thi thử chuẩn THPT QG #02 (Bộ GD 2019-2020 & 2024-2025)',
+  title: 'Đề Thi Thử Chuẩn Bộ GD&ĐT #02',
   subtitle:
     '40 câu · 50 phút · Chuyển hóa trọn bộ bẫy kinh điển Bộ GD 2019, 2020, 2024 và ma trận chuẩn 2025-2026',
   modeledYears: 'Đề chính thức Bộ GD 2019-2020 & 2024-2025',
@@ -50,12 +50,12 @@ export const FULL_MOCK_EXAM_02: FullMockExam = {
         number: 1,
         grammarFocus: 'Từ loại & Tính từ đuôi -ing/-ed',
         difficulty: 'Thông hiểu',
-        options: ['fascinate', 'fascinating', 'fascination', 'fascinated'],
+        options: ['captivate', 'captivating', 'captivation', 'captivated'],
         correctIndex: 1,
         explanation:
-          'Trước danh từ "journey" và sau trạng từ "truly" cần một tính từ mô tả bản chất hấp dẫn của chuyến hành trình, nên chọn "fascinating" (Chuẩn bẫy tính từ -ing/-ed đề chính thức Bộ GD 2024).',
+          'Trước danh từ "journey" và sau trạng từ "truly" cần một tính từ mô tả bản chất cuốn hút của chuyến hành trình, nên chọn "captivating" (Chuẩn bẫy tính từ -ing/-ed đề chính thức Bộ GD 2024).',
         distractorNotes:
-          'A (fascinate) là động từ; C (fascination) là danh từ; D (fascinated) là tính từ đuôi -ed chỉ cảm xúc bị cuốn hút của con người, không mô tả sự vật "journey".',
+          'A (captivate) là động từ; C (captivation) là danh từ; D (captivated) là tính từ đuôi -ed chỉ cảm xúc bị cuốn hút của con người, không mô tả sự vật "journey".',
       },
       {
         number: 2,
