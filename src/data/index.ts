@@ -1,10 +1,23 @@
-import type { ClozeTest, Question, Topic } from '../types/quiz';
+import type {
+  ArrangementQuestion,
+  ClauseClozeTest,
+  ClozeTest,
+  Question,
+  ReadingTest,
+  Topic,
+} from '../types/quiz';
 import { topicsPart1 } from './topicsPart1';
 import { topicsPart2 } from './topicsPart2';
 import { topics1to7Expansion } from './topics1to7Expansion';
 import { topicsPart3 } from './topicsPart3';
 import { topicsPart4 } from './topicsPart4';
 import { CLOZE_TESTS } from './clozeTests';
+import { HARD_CLOZE_TESTS, HARD_EXAM_QUESTIONS } from './hardExamBank';
+import {
+  ARRANGEMENT_QUESTIONS,
+  CLAUSE_CLOZE_TESTS,
+} from './thptFormatPart2And3';
+import { READING_TESTS } from './readingTests';
 
 const expansionMap = new Map(
   topics1to7Expansion.map((exp) => [exp.topicId, exp]),
@@ -43,9 +56,39 @@ export const ALL_TOPICS: Topic[] = [...coreTopics, ...extendedTopics].sort(
   (a, b) => a.order - b.order,
 );
 
-export const ALL_QUESTIONS: Question[] = ALL_TOPICS.flatMap((t) => t.questions);
+/** 240 core syllabus questions across the 12 topics */
+export const ALL_TOPIC_QUESTIONS: Question[] = ALL_TOPICS.flatMap(
+  (t) => t.questions,
+);
 
-export const ALL_CLOZE_TESTS: ClozeTest[] = [...CLOZE_TESTS].sort(
+/** Extra high-difficulty (VDC) questions for the Test Bank Mix Exam */
+export const ALL_HARD_EXAM_QUESTIONS: Question[] = HARD_EXAM_QUESTIONS.map(
+  (q) => ({ ...q, bank: 'hard-exam' }),
+);
+
+/** All single-blank grammar/vocab questions (syllabus + hard exam bank) */
+export const ALL_QUESTIONS: Question[] = [
+  ...ALL_TOPIC_QUESTIONS,
+  ...ALL_HARD_EXAM_QUESTIONS,
+];
+
+export const ALL_CLOZE_TESTS: ClozeTest[] = [
+  ...CLOZE_TESTS.map((t) => ({ ...t, tier: t.tier ?? ('standard' as const) })),
+  ...HARD_CLOZE_TESTS.map((t) => ({
+    ...t,
+    tier: t.tier ?? ('advanced' as const),
+  })),
+].sort((a, b) => a.order - b.order);
+
+export const ALL_ARRANGEMENT_QUESTIONS: ArrangementQuestion[] = [
+  ...ARRANGEMENT_QUESTIONS,
+].sort((a, b) => a.order - b.order);
+
+export const ALL_CLAUSE_CLOZE_TESTS: ClauseClozeTest[] = [
+  ...CLAUSE_CLOZE_TESTS,
+].sort((a, b) => a.order - b.order);
+
+export const ALL_READING_TESTS: ReadingTest[] = [...READING_TESTS].sort(
   (a, b) => a.order - b.order,
 );
 
@@ -59,4 +102,14 @@ export function getQuestionById(questionId: string): Question | undefined {
 
 export function getClozeTestById(testId: string): ClozeTest | undefined {
   return ALL_CLOZE_TESTS.find((t) => t.id === testId);
+}
+
+export function getClauseClozeTestById(
+  testId: string,
+): ClauseClozeTest | undefined {
+  return ALL_CLAUSE_CLOZE_TESTS.find((t) => t.id === testId);
+}
+
+export function getReadingTestById(testId: string): ReadingTest | undefined {
+  return ALL_READING_TESTS.find((t) => t.id === testId);
 }

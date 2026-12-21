@@ -57,6 +57,10 @@ export interface Question {
   distractorNotes: string;
   /** Highlighted vocabulary entries (1-2 for warmup, 3-4 for context) */
   vocab: VocabItem[];
+  /** Optional exam provenance/style tag, e.g. 'Form Sở Hà Nội 2025' */
+  sourceTag?: string;
+  /** 'topic' (default): part of 12-topic syllabus; 'hard-exam': extra VDC bank for Test Bank */
+  bank?: 'topic' | 'hard-exam';
 }
 
 export interface TheoryRule {
@@ -128,6 +132,10 @@ export interface ClozeTest {
    */
   passage: string;
   recommendedMinutes: number;
+  /** Optional exam provenance/style tag */
+  sourceTag?: string;
+  /** 'standard' (default) or 'advanced' (tuyển chọn VDC) */
+  tier?: 'standard' | 'advanced';
   questions: [
     ClozeBlankQuestion,
     ClozeBlankQuestion,
@@ -136,5 +144,111 @@ export interface ClozeTest {
     ClozeBlankQuestion,
     ClozeBlankQuestion,
   ];
+  vocab: VocabItem[];
+}
+
+export type ArrangementSubType =
+  | 'dialogue-short'
+  | 'dialogue-long'
+  | 'letter'
+  | 'paragraph';
+
+export interface ArrangementLine {
+  label: 'a' | 'b' | 'c' | 'd' | 'e';
+  speaker?: string;
+  text: string;
+}
+
+export interface ArrangementQuestion {
+  id: string;
+  order: number;
+  subType: ArrangementSubType;
+  theme: string;
+  difficulty: Difficulty;
+  sourceTag: string;
+  opening?: string;
+  closing?: string;
+  items: ArrangementLine[];
+  options: [string, string, string, string];
+  correctIndex: 0 | 1 | 2 | 3;
+  explanation: string;
+  distractorNotes: string;
+  vocab: VocabItem[];
+}
+
+export interface ClauseClozeBlankQuestion {
+  number: 1 | 2 | 3 | 4 | 5;
+  grammarFocus: string;
+  difficulty: Difficulty;
+  options: [string, string, string, string];
+  correctIndex: 0 | 1 | 2 | 3;
+  explanation: string;
+  distractorNotes: string;
+}
+
+export interface ClauseClozeTest {
+  id: string;
+  order: number;
+  title: string;
+  theme: string;
+  sourceTag: string;
+  headline: string;
+  /** Paragraphs separated by `\n\n`, with `___(1)___`..`___(5)___` and `[[word]]` vocab tokens */
+  passage: string;
+  recommendedMinutes: number;
+  questions: [
+    ClauseClozeBlankQuestion,
+    ClauseClozeBlankQuestion,
+    ClauseClozeBlankQuestion,
+    ClauseClozeBlankQuestion,
+    ClauseClozeBlankQuestion,
+  ];
+  vocab: VocabItem[];
+}
+
+export type ReadingQuestionType =
+  | 'not-mentioned'
+  | 'vocab-opposite'
+  | 'vocab-closest'
+  | 'reference'
+  | 'paraphrase'
+  | 'true-not-true'
+  | 'sentence-insertion'
+  | 'paragraph-summary'
+  | 'inference'
+  | 'passage-summary'
+  | 'detail';
+
+export interface ReadingQuestion {
+  number: number;
+  questionType: ReadingQuestionType;
+  difficulty: Difficulty;
+  prompt: string;
+  /** Optional sentence to insert for `sentence-insertion` questions */
+  insertSentence?: string;
+  options: [string, string, string, string];
+  correctIndex: 0 | 1 | 2 | 3;
+  /** 1-indexed paragraph number containing the main evidence */
+  evidenceParagraph: number;
+  explanation: string;
+  distractorNotes: string;
+}
+
+export interface ReadingTest {
+  id: string;
+  order: number;
+  title: string;
+  theme: string;
+  sourceTag: string;
+  headline: string;
+  format: '8-q' | '10-q';
+  /**
+   * Paragraphs separated by `\n\n`.
+   * Supports `[[word]]` vocab, `{{underlined sentence}}` paraphrase target,
+   * and `[I]`, `[II]`, `[III]`, `[IV]` markers for 10-q insertion questions.
+   */
+  passage: string;
+  recommendedMinutes: number;
+  questions: ReadingQuestion[];
   vocab: VocabItem[];
 }
