@@ -3,6 +3,7 @@ import {
   ArrowRight,
   BookOpenText,
   Check,
+  ClipboardCheck,
   Clock,
   FilePenLine,
   FileText,
@@ -18,6 +19,7 @@ import type {
   ClozeGenre,
   ClozeTest,
   Difficulty,
+  FullMockExam,
   Question,
   ReadingTest,
   Topic,
@@ -29,6 +31,7 @@ import type {
 } from '../hooks/useProgress';
 
 export type TestBankTab =
+  | 'full-exam'
   | 'mix'
   | 'cloze'
   | 'arrangement'
@@ -40,6 +43,7 @@ interface TestBankViewProps {
   onChangeTab: (tab: TestBankTab) => void;
   topics: Topic[];
   allQuestions: Question[];
+  fullMockExams: FullMockExam[];
   clozeTests: ClozeTest[];
   arrangementQuestions: ArrangementQuestion[];
   clauseClozeTests: ClauseClozeTest[];
@@ -48,6 +52,7 @@ interface TestBankViewProps {
   mistakeIds: string[];
   clozeScores: Record<string, ClozeScoreRecord>;
   mixHistory: MixHistoryEntry[];
+  onStartFullExam: (exam: FullMockExam) => void;
   onStartMixExam: (config: {
     questions: Question[];
     timeLimitMinutes: number | null;
@@ -129,6 +134,7 @@ export function TestBankView({
   onChangeTab,
   topics,
   allQuestions,
+  fullMockExams,
   clozeTests,
   arrangementQuestions,
   clauseClozeTests,
@@ -137,6 +143,7 @@ export function TestBankView({
   mistakeIds,
   clozeScores,
   mixHistory,
+  onStartFullExam,
   onStartMixExam,
   onOpenClozeTest,
   onOpenArrangement,
@@ -338,6 +345,116 @@ export function TestBankView({
     });
   };
 
+  const reading8Pool = useMemo(
+    () => readingTests.filter((t) => t.format === '8-q'),
+    [readingTests],
+  );
+
+  const reading10Pool = useMemo(
+    () => readingTests.filter((t) => t.format === '10-q'),
+    [readingTests],
+  );
+
+  const canAssembleRandomFullExam =
+    clozeTests.length >= 2 &&
+    arrangementQuestions.length >= 5 &&
+    clauseClozeTests.length >= 1 &&
+    reading8Pool.length >= 1 &&
+    reading10Pool.length >= 1;
+
+  const handleAssembleRandomFullExam = () => {
+    if (!canAssembleRandomFullExam) return;
+
+    // 1. Pick Part 1A (Advertisement / Public Notice) + Part 1B (Leaflet / Short Report)
+    const adCandidates = clozeTests.filter(
+      (t) => t.genre === 'Advertisement' || t.genre === 'Public Notice',
+    );
+    const part1Ad =
+      fisherYatesShuffle(
+        adCandidates.length > 0 ? adCandidates : clozeTests,
+      )[0];
+
+    const remainingCloze = clozeTests.filter((t) => t.id !== part1Ad.id);
+    const leafletCandidates = remainingCloze.filter(
+      (t) => t.genre === 'Leaflet' || t.genre === 'Short Report',
+    );
+    const part1Leaflet =
+      fisherYatesShuffle(
+        leafletCandidates.length > 0 ? leafletCandidates : remainingCloze,
+      )[0];
+
+    // 2. Pick Part 2 Arrangement (1 dialogue-short, 1 dialogue-long, 1 letter, 2 paragraph)
+    const usedArrIds = new Set<string>();
+    const pickArrangementBySubType = (
+      subType: ArrangementSubType,
+      count: number,
+    ): ArrangementQuestion[] => {
+      const pool = fisherYatesShuffle(
+        arrangementQuestions.filter(
+          (q) => q.subType === subType && !usedArrIds.has(q.id),
+        ),
+      ).slice(0, count);
+      for (const q of pool) usedArrIds.add(q.id);
+      return pool;
+    };
+
+    const pickedArrangement: ArrangementQuestion[] = [
+      ...pickArrangementBySubType('dialogue-short', 1),
+      ...pickArrangementBySubType('dialogue-long', 1),
+      ...pickArrangementBySubType('letter', 1),
+      ...pickArrangementBySubType('paragraph', 2),
+    ];
+
+    if (pickedArrangement.length < 5) {
+      const fallback = fisherYatesShuffle(
+        arrangementQuestions.filter((q) => !usedArrIds.has(q.id)),
+      ).slice(0, 5 - pickedArrangement.length);
+      pickedArrangement.push(...fallback);
+    }
+
+    if (pickedArrangement.length < 5) return;
+
+    const part2Arrangement: FullMockExam['part2Arrangement'] = [
+      pickedArrangement[0],
+      pickedArrangement[1],
+      pickedArrangement[2],
+      pickedArrangement[3],
+      pickedArrangement[4],
+    ];
+
+    // 3. Pick Part 3 Clause Cloze (5 blanks)
+    const part3ClauseCloze = fisherYatesShuffle(clauseClozeTests)[0];
+
+    // 4. Pick Part 4 Reading 8-q & 10-q
+    const part4Reading8 = fisherYatesShuffle(reading8Pool)[0];
+    const part4Reading10 = fisherYatesShuffle(reading10Pool)[0];
+
+    const assembledExam: FullMockExam = {
+      id: `random-full-${Date.now()}`,
+      order: 0,
+      title: 'Đề thi thử 40 câu ngẫu nhiên',
+      subtitle:
+        'Ghép tự động chuẩn cấu trúc 40 câu / 50 phút THPT QG 2025-2026 từ Test Bank',
+      modeledYears: 'Ma trận chuẩn Bộ GD&ĐT 2025-2026 (Ngẫu nhiên)',
+      examHighlights: [
+        part1Ad.theme,
+        part1Leaflet.theme,
+        part3ClauseCloze.theme,
+        part4Reading8.theme,
+        part4Reading10.theme,
+      ],
+      durationMinutes: 50,
+      part1Ad,
+      part1Leaflet,
+      part2Arrangement,
+      part3ClauseCloze,
+      part4Reading8,
+      part4Reading10,
+    };
+
+    onStartFullExam(assembledExam);
+  };
+
   const recentMixHistory = mixHistory.slice(0, 5);
 
   const tabs: Array<{
@@ -346,6 +463,12 @@ export function TestBankView({
     shortLabel: string;
     count: number;
   }> = [
+    {
+      id: 'full-exam',
+      label: 'Đề 40 câu (50p)',
+      shortLabel: 'Đề 40 câu (50p)',
+      count: fullMockExams.length,
+    },
     {
       id: 'mix',
       label: 'Trộn đề',
@@ -432,6 +555,175 @@ export function TestBankView({
           })}
         </div>
       </div>
+
+      {/* TAB 0: Full 40-Question / 50-Minute Official-Style Mock Exams */}
+      {activeTab === 'full-exam' && (
+        <div className="space-y-8 animate-fade-slide">
+          {/* Random 40-Question Exam Assembler Banner */}
+          <section aria-labelledby="random-full-exam-heading">
+            <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5 shadow-[0_1px_3px_rgba(28,25,23,0.03)] sm:p-6">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1C1917] text-white">
+                      <Shuffle className="h-4 w-4" strokeWidth={1.85} />
+                    </span>
+                    <div>
+                      <h2
+                        id="random-full-exam-heading"
+                        className="text-base font-bold text-[#1C1917] sm:text-[17px]"
+                      >
+                        Ghép đề thi thử 40 câu ngẫu nhiên (50 phút)
+                      </h2>
+                      <p className="text-xs text-[#57534E]">
+                        Tự động chọn tổ hợp mới chuẩn ma trận Bộ GD&ĐT 2025-2026
+                        từ toàn bộ ngân hàng hiện có cho Thanh luyện bấm giờ.
+                      </p>
+                    </div>
+                  </div>
+
+                  <p className="mt-3.5 rounded-xl border border-[#E7E5E4]/90 bg-[#FAF9F6] px-3.5 py-2.5 text-xs font-medium leading-relaxed text-[#1C1917]">
+                    Câu 1-6 Quảng cáo · 7-12 Tờ rơi · 13-17 Sắp xếp · 18-22 Điền
+                    mệnh đề · 23-30 Đọc hiểu 8c · 31-40 Đọc hiểu 10c
+                  </p>
+                </div>
+
+                <div className="flex shrink-0 flex-col items-start gap-1.5 sm:items-end">
+                  <button
+                    type="button"
+                    disabled={!canAssembleRandomFullExam}
+                    onClick={handleAssembleRandomFullExam}
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#1C1917] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-stone-800 disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
+                  >
+                    <Shuffle className="h-4 w-4" strokeWidth={1.85} />
+                    <span>Tạo đề 40 câu ngẫu nhiên</span>
+                  </button>
+                  {!canAssembleRandomFullExam && (
+                    <span className="text-[11px] text-rose-700">
+                      Cần đủ nguồn 4 phần trong Test Bank để ghép đề 40 câu.
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Curated Official-Style Papers Grid */}
+          <section aria-labelledby="curated-full-exams-heading">
+            <div className="mb-5">
+              <h2
+                id="curated-full-exams-heading"
+                className="text-lg font-bold tracking-tight text-[#1C1917] sm:text-xl"
+              >
+                Đề thi thử chuẩn cấu trúc Bộ GD&ĐT (40 câu · 50 phút)
+              </h2>
+              <p className="mt-1 text-sm text-[#57534E]">
+                Biên soạn riêng cho Thanh theo cấu trúc chính thức 2025-2026,
+                tổng hợp các bẫy ngữ pháp, từ vựng và suy luận hay gặp trong đề
+                chính thức các năm.
+              </p>
+            </div>
+
+            {fullMockExams.length === 0 ? (
+              <div className="rounded-2xl border border-[#E7E5E4] bg-white px-6 py-12 text-center">
+                <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-stone-100 text-[#57534E]">
+                  <ClipboardCheck className="h-5 w-5" strokeWidth={1.75} />
+                </div>
+                <p className="text-[15px] font-medium text-[#1C1917]">
+                  Chưa có bộ đề chuẩn 40 câu nào được tải
+                </p>
+                <p className="mt-1 text-sm text-[#57534E]">
+                  Các đề chuẩn 40 câu / 50 phút sẽ hiển thị ngay tại đây khi dữ
+                  liệu sẵn sàng. Trong lúc chờ, Thanh có thể bấm &ldquo;Tạo đề
+                  40 câu ngẫu nhiên&rdquo; ở trên.
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
+                {fullMockExams.map((exam) => {
+                  const orderLabel = `Đề chuẩn ${String(exam.order).padStart(2, '0')}`;
+                  const record = clozeScores[exam.id];
+                  const bestScale10 = record
+                    ? (
+                        (record.bestScore / Math.max(1, record.total)) *
+                        10
+                      ).toFixed(2)
+                    : null;
+
+                  return (
+                    <button
+                      key={exam.id}
+                      type="button"
+                      onClick={() => onStartFullExam(exam)}
+                      className="group flex flex-col justify-between rounded-2xl border border-[#E7E5E4] bg-white p-5 text-left transition-all duration-150 hover:border-stone-300 hover:shadow-[0_6px_24px_-10px_rgba(28,25,23,0.12)] sm:p-6 cursor-pointer"
+                    >
+                      <div>
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="inline-flex items-center rounded-md bg-[#1C1917] px-2 py-0.5 font-mono text-xs font-semibold text-white tabular-nums">
+                              {orderLabel}
+                            </span>
+                            <span className="inline-flex items-center rounded-md border border-[#E7E5E4] bg-[#FAF9F6] px-2 py-0.5 text-[11px] font-medium text-[#1C1917] tabular-nums">
+                              {exam.durationMinutes} phút · 40 câu
+                            </span>
+                          </div>
+
+                          <ArrowRight
+                            className="mt-0.5 h-4 w-4 shrink-0 text-stone-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#1C1917]"
+                            strokeWidth={1.8}
+                          />
+                        </div>
+
+                        {exam.modeledYears && (
+                          <p className="mt-2.5 inline-flex items-center rounded-md border border-indigo-200/70 bg-indigo-50/70 px-2 py-0.5 text-[11px] font-medium text-indigo-700">
+                            {exam.modeledYears}
+                          </p>
+                        )}
+
+                        <h3 className="mt-3 text-[16px] font-bold leading-snug text-[#1C1917]">
+                          {exam.title}
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#57534E]">
+                          {exam.subtitle}
+                        </p>
+
+                        {exam.examHighlights.length > 0 && (
+                          <div className="mt-3.5 flex flex-wrap gap-1.5">
+                            {exam.examHighlights.map((chip, idx) => (
+                              <span
+                                key={`${exam.id}-hl-${idx}`}
+                                className="inline-flex items-center rounded-md border border-[#E7E5E4] bg-[#FAF9F6] px-2 py-0.5 text-[11px] font-medium text-[#57534E]"
+                              >
+                                {chip}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-3.5 text-xs">
+                        <span className="inline-flex items-center gap-1.5 font-medium text-[#57534E] tabular-nums">
+                          <Clock className="h-3.5 w-3.5" strokeWidth={1.8} />
+                          <span>{exam.durationMinutes} phút · Thang 10</span>
+                        </span>
+
+                        {record && bestScale10 !== null && (
+                          <span
+                            className={`inline-flex items-center rounded-full px-2.5 py-0.5 font-semibold tabular-nums ${getScoreBadgeTone(record.bestScore, record.total)}`}
+                          >
+                            Cao nhất: {record.bestScore}/{record.total} (
+                            {bestScale10} điểm)
+                          </span>
+                        )}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        </div>
+      )}
 
       {/* TAB 1: Random Mix Exam Builder + Mix History */}
       {activeTab === 'mix' && (

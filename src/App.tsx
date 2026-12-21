@@ -3,6 +3,7 @@ import {
   ALL_ARRANGEMENT_QUESTIONS,
   ALL_CLAUSE_CLOZE_TESTS,
   ALL_CLOZE_TESTS,
+  ALL_FULL_MOCK_EXAMS,
   ALL_HARD_EXAM_QUESTIONS,
   ALL_QUESTIONS,
   ALL_READING_TESTS,
@@ -12,7 +13,7 @@ import {
   getReadingTestById,
   getTopicById,
 } from './data';
-import type { ArrangementSubType, Question } from './types/quiz';
+import type { ArrangementSubType, FullMockExam, Question } from './types/quiz';
 import { useProgress } from './hooks/useProgress';
 import { Header } from './components/Header';
 import { TopicGrid } from './components/TopicGrid';
@@ -24,11 +25,13 @@ import { ClozeTestView } from './components/ClozeTestView';
 import { ArrangementView } from './components/ArrangementView';
 import { ClauseClozeView } from './components/ClauseClozeView';
 import { ReadingTestView } from './components/ReadingTestView';
+import { FullExamView } from './components/FullExamView';
 
 type AppView =
   | 'home'
   | { type: 'topic'; topicId: string }
   | 'testbank'
+  | { type: 'full-exam'; exam: FullMockExam; sessionKey: number }
   | {
       type: 'mix';
       questions: Question[];
@@ -49,7 +52,7 @@ type AppView =
 
 export default function App() {
   const [view, setView] = useState<AppView>('home');
-  const [testBankTab, setTestBankTab] = useState<TestBankTab>('mix');
+  const [testBankTab, setTestBankTab] = useState<TestBankTab>('full-exam');
   const {
     answers,
     mistakeIds,
@@ -81,12 +84,14 @@ export default function App() {
       (sum, t) => sum + t.questions.length,
       0,
     );
+    const fullExamCount = ALL_FULL_MOCK_EXAMS.length * 40;
     return (
       ALL_QUESTIONS.length +
       ALL_ARRANGEMENT_QUESTIONS.length +
       clozeCount +
       clauseCount +
-      readingCount
+      readingCount +
+      fullExamCount
     );
   }, []);
 
@@ -107,6 +112,9 @@ export default function App() {
     for (const t of ALL_READING_TESTS) {
       if (clozeScores[t.id]) count += t.questions.length;
     }
+    for (const exam of ALL_FULL_MOCK_EXAMS) {
+      if (clozeScores[exam.id]) count += 40;
+    }
     return count;
   }, [answers, clozeScores, validQuestionIds]);
 
@@ -124,15 +132,17 @@ export default function App() {
           ? 'mistakes'
           : view.type === 'topic'
             ? `topic:${view.topicId}`
-            : view.type === 'cloze'
-              ? `cloze:${view.testId}`
-              : view.type === 'arrangement'
-                ? `arrangement:${view.sessionKey}`
-                : view.type === 'clause-cloze'
-                  ? `clause-cloze:${view.testId}`
-                  : view.type === 'reading'
-                    ? `reading:${view.testId}`
-                    : `mix:${view.configKey}`;
+            : view.type === 'full-exam'
+              ? `full-exam:${view.exam.id}:${view.sessionKey}`
+              : view.type === 'cloze'
+                ? `cloze:${view.testId}`
+                : view.type === 'arrangement'
+                  ? `arrangement:${view.sessionKey}`
+                  : view.type === 'clause-cloze'
+                    ? `clause-cloze:${view.testId}`
+                    : view.type === 'reading'
+                      ? `reading:${view.testId}`
+                      : `mix:${view.configKey}`;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -198,7 +208,8 @@ export default function App() {
 
   const isTestBankSubView =
     typeof view === 'object' &&
-    (view.type === 'mix' ||
+    (view.type === 'full-exam' ||
+      view.type === 'mix' ||
       view.type === 'cloze' ||
       view.type === 'arrangement' ||
       view.type === 'clause-cloze' ||
@@ -265,6 +276,7 @@ export default function App() {
             onChangeTab={setTestBankTab}
             topics={ALL_TOPICS}
             allQuestions={ALL_QUESTIONS}
+            fullMockExams={ALL_FULL_MOCK_EXAMS}
             clozeTests={ALL_CLOZE_TESTS}
             arrangementQuestions={ALL_ARRANGEMENT_QUESTIONS}
             clauseClozeTests={ALL_CLAUSE_CLOZE_TESTS}
@@ -273,6 +285,14 @@ export default function App() {
             mistakeIds={validMistakeIds}
             clozeScores={clozeScores}
             mixHistory={mixHistory}
+            onStartFullExam={(exam) => {
+              setTestBankTab('full-exam');
+              setView({
+                type: 'full-exam',
+                exam,
+                sessionKey: Date.now(),
+              });
+            }}
             onStartMixExam={({ questions, timeLimitMinutes, label }) => {
               setTestBankTab('mix');
               setView({
@@ -304,6 +324,20 @@ export default function App() {
               setTestBankTab('reading');
               setView({ type: 'reading', testId });
             }}
+          />
+        )}
+
+        {typeof view === 'object' && view.type === 'full-exam' && (
+          <FullExamView
+            key={`${view.exam.id}-${view.sessionKey}`}
+            exam={view.exam}
+            onRecordExamResult={(id, score, total, label) => {
+              if (!id.startsWith('random-full-')) {
+                recordClozeResult(id, score, total);
+              }
+              recordMixResult(score, total, label);
+            }}
+            onBackToTestBank={() => setView('testbank')}
           />
         )}
 
