@@ -2,6 +2,7 @@ import type {
   ArrangementQuestion,
   ClauseClozeTest,
   ClozeTest,
+  FullMockExam,
   Question,
   ReadingTest,
   Topic,
@@ -18,6 +19,8 @@ import {
   CLAUSE_CLOZE_TESTS,
 } from './thptFormatPart2And3';
 import { READING_TESTS } from './readingTests';
+import { FULL_MOCK_EXAM_01 } from './fullMockExam01';
+import { FULL_MOCK_EXAM_02 } from './fullMockExam02';
 
 const expansionMap = new Map(
   topics1to7Expansion.map((exp) => [exp.topicId, exp]),
@@ -92,6 +95,13 @@ export const ALL_READING_TESTS: ReadingTest[] = [...READING_TESTS].sort(
   (a, b) => a.order - b.order,
 );
 
+export const ALL_FULL_MOCK_EXAMS: FullMockExam[] = [
+  FULL_MOCK_EXAM_01,
+  FULL_MOCK_EXAM_02,
+]
+  .filter((exam): exam is FullMockExam => exam !== null)
+  .sort((a, b) => a.order - b.order);
+
 export function getTopicById(topicId: string): Topic | undefined {
   return ALL_TOPICS.find((t) => t.id === topicId);
 }
@@ -112,4 +122,8 @@ export function getClauseClozeTestById(
 
 export function getReadingTestById(testId: string): ReadingTest | undefined {
   return ALL_READING_TESTS.find((t) => t.id === testId);
+}
+
+export function getFullMockExamById(examId: string): FullMockExam | undefined {
+  return ALL_FULL_MOCK_EXAMS.find((e) => e.id === examId);
 }

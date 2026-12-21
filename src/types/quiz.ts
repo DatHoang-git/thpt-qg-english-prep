@@ -252,3 +252,33 @@ export interface ReadingTest {
   questions: ReadingQuestion[];
   vocab: VocabItem[];
 }
+
+export interface FullMockExam {
+  id: string;
+  order: number;
+  title: string;
+  subtitle: string;
+  /** Historical official THPT QG years/patterns adapted into the 2025-2026 40-Q format */
+  modeledYears: string;
+  /** Key real Bộ GD&ĐT traps highlighted in this exam */
+  examHighlights: string[];
+  durationMinutes: number;
+  /** Q1-Q6: Advertisement / Public Notice (6 blanks) */
+  part1Ad: ClozeTest;
+  /** Q7-Q12: Leaflet (6 blanks) */
+  part1Leaflet: ClozeTest;
+  /** Q13-Q17: 5 Arrangement questions (short dialogue, long dialogue, letter, 2 paragraphs) */
+  part2Arrangement: [
+    ArrangementQuestion,
+    ArrangementQuestion,
+    ArrangementQuestion,
+    ArrangementQuestion,
+    ArrangementQuestion,
+  ];
+  /** Q18-Q22: 5-blank Clause/Sentence Insertion Cloze */
+  part3ClauseCloze: ClauseClozeTest;
+  /** Q23-Q30: 8-question Reading Comprehension */
+  part4Reading8: ReadingTest;
+  /** Q31-Q40: 10-question Reading Comprehension */
+  part4Reading10: ReadingTest;
+}
