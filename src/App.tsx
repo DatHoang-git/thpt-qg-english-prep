@@ -68,13 +68,47 @@ export default function App() {
     [],
   );
 
+  const totalBankQuestions = useMemo(() => {
+    const clozeCount = ALL_CLOZE_TESTS.reduce(
+      (sum, t) => sum + t.questions.length,
+      0,
+    );
+    const clauseCount = ALL_CLAUSE_CLOZE_TESTS.reduce(
+      (sum, t) => sum + t.questions.length,
+      0,
+    );
+    const readingCount = ALL_READING_TESTS.reduce(
+      (sum, t) => sum + t.questions.length,
+      0,
+    );
+    return (
+      ALL_QUESTIONS.length +
+      ALL_ARRANGEMENT_QUESTIONS.length +
+      clozeCount +
+      clauseCount +
+      readingCount
+    );
+  }, []);
+
   const answeredCount = useMemo(() => {
     let count = 0;
     for (const id of validQuestionIds) {
       if (answers[id]) count += 1;
     }
+    for (const q of ALL_ARRANGEMENT_QUESTIONS) {
+      if (answers[q.id]) count += 1;
+    }
+    for (const t of ALL_CLOZE_TESTS) {
+      if (clozeScores[t.id]) count += t.questions.length;
+    }
+    for (const t of ALL_CLAUSE_CLOZE_TESTS) {
+      if (clozeScores[t.id]) count += t.questions.length;
+    }
+    for (const t of ALL_READING_TESTS) {
+      if (clozeScores[t.id]) count += t.questions.length;
+    }
     return count;
-  }, [answers, validQuestionIds]);
+  }, [answers, clozeScores, validQuestionIds]);
 
   const validMistakeIds = useMemo(
     () => mistakeIds.filter((id) => validQuestionIds.has(id)),
@@ -191,7 +225,7 @@ export default function App() {
     <div className="min-h-screen bg-[#FAF9F6] text-[#1C1917]">
       <Header
         answeredCount={answeredCount}
-        totalQuestions={ALL_QUESTIONS.length}
+        totalQuestions={totalBankQuestions}
         mistakeCount={validMistakeIds.length}
         activeTab={activeTab}
         showBackButton={showBackButton}
