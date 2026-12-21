@@ -145,6 +145,11 @@ export function QuestionCard({
           >
             {question.difficulty}
           </span>
+          {question.sourceTag && (
+            <span className="inline-flex items-center rounded-md border border-indigo-200/80 bg-indigo-50/70 px-2.5 py-0.5 text-xs font-medium text-indigo-800">
+              {question.sourceTag}
+            </span>
+          )}
         </div>
 
         <div className="flex items-center gap-1.5">

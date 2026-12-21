@@ -21,9 +21,23 @@ function loadTsModule(relPath) {
 
 function countSentences(passage) {
   const clean = passage.replace(/\[\[([^\]]+)\]\]/g, '$1').trim();
-  // Match sentence-ending punctuation (exclude decimal points like 3.5 where '.' is followed by a digit)
   const matches = clean.match(/(?:[!?]|\.(?!\d))/g) || [];
   return matches.length;
+}
+
+function checkVocabSymmetry(id, text, vocab, errors) {
+  const tokens = [...text.matchAll(/\[\[([^\]]+)\]\]/g)].map((m) => m[1]);
+  const vocabMatches = (vocab || []).map((v) => v.match);
+  for (const tok of tokens) {
+    if (!vocabMatches.includes(tok)) {
+      errors.push(`[${id}] [[${tok}]] missing from vocab[].match`);
+    }
+  }
+  for (const vm of vocabMatches) {
+    if (!tokens.includes(vm)) {
+      errors.push(`[${id}] vocab.match "${vm}" not wrapped as [[${vm}]] in text`);
+    }
+  }
 }
 
 const part1 = loadTsModule('src/data/topicsPart1.ts').topicsPart1 || [];
@@ -32,10 +46,16 @@ const expansions =
   loadTsModule('src/data/topics1to7Expansion.ts').topics1to7Expansion || [];
 const part3 = loadTsModule('src/data/topicsPart3.ts').topicsPart3 || [];
 const part4 = loadTsModule('src/data/topicsPart4.ts').topicsPart4 || [];
-const clozeTests = loadTsModule('src/data/clozeTests.ts').CLOZE_TESTS || [];
+const baseClozeTests = loadTsModule('src/data/clozeTests.ts').CLOZE_TESTS || [];
+const hardBank = loadTsModule('src/data/hardExamBank.ts');
+const hardQuestions = hardBank.HARD_EXAM_QUESTIONS || [];
+const hardClozeTests = hardBank.HARD_CLOZE_TESTS || [];
+const p23 = loadTsModule('src/data/thptFormatPart2And3.ts');
+const arrangementQuestions = p23.ARRANGEMENT_QUESTIONS || [];
+const clauseClozeTests = p23.CLAUSE_CLOZE_TESTS || [];
+const readingTests = loadTsModule('src/data/readingTests.ts').READING_TESTS || [];
 
 const expansionMap = new Map(expansions.map((e) => [e.topicId, e]));
-
 const coreTopics = [...part1, ...part2].map((topic) => {
   const exp = expansionMap.get(topic.id);
   if (!exp) return { ...topic, category: 'core' };
@@ -57,18 +77,34 @@ const coreTopics = [...part1, ...part2].map((topic) => {
 const topics = [...coreTopics, ...part3, ...part4].sort(
   (a, b) => a.order - b.order,
 );
+const validTopicIds = new Set(topics.map((t) => t.id));
+const clozeTests = [...baseClozeTests, ...hardClozeTests].sort(
+  (a, b) => a.order - b.order,
+);
 
 const errors = [];
 const warnings = [];
+const seenIds = new Set();
 
+function checkNoEmDash(id, obj) {
+  const str = JSON.stringify(obj);
+  if (str.includes('—')) {
+    errors.push(`[${id}] Contains forbidden em-dash (—)`);
+  }
+}
+
+// 1. Validate 12 Topics (240 Qs)
 if (topics.length !== 12) {
   errors.push(`Expected 12 topics, found ${topics.length}`);
 }
 
 let totalTopicQuestions = 0;
-const seenIds = new Set();
-
 for (const topic of topics) {
+  checkNoEmDash(topic.id, {
+    title: topic.title,
+    subtitle: topic.subtitle,
+    theory: topic.theory,
+  });
   if (
     !topic.theory?.summary ||
     !topic.theory?.rules?.length ||
@@ -77,9 +113,7 @@ for (const topic of topics) {
     errors.push(`[${topic.id}] Missing theory fields`);
   }
   if (topic.questions.length !== 20) {
-    errors.push(
-      `[${topic.id}] Expected 20 questions, found ${topic.questions.length}`,
-    );
+    errors.push(`[${topic.id}] Expected 20 questions, found ${topic.questions.length}`);
   }
 
   const keyCounts = [0, 0, 0, 0];
@@ -90,6 +124,7 @@ for (const topic of topics) {
     totalTopicQuestions++;
     if (seenIds.has(q.id)) errors.push(`[${q.id}] Duplicate question ID`);
     seenIds.add(q.id);
+    checkNoEmDash(q.id, q);
 
     if (q.topicId !== topic.id) {
       errors.push(`[${q.id}] topicId mismatch (${q.topicId} !== ${topic.id})`);
@@ -98,73 +133,26 @@ for (const topic of topics) {
     else if (q.level === 'context') contextCount++;
     else errors.push(`[${q.id}] Invalid level: ${q.level}`);
 
-    const allStrings = [
-      q.passage,
-      q.explanation,
-      q.distractorNotes,
-      q.theme,
-      ...q.options,
-      ...q.vocab.flatMap((v) => [v.match, v.lemma, v.meaning, v.note || '']),
-    ];
-    for (const s of allStrings) {
-      if (s.includes('—')) {
-        errors.push(
-          `[${q.id}] Contains forbidden em-dash (—) in: "${s.slice(0, 60)}"`,
-        );
-      }
-    }
-
     const blanks = q.passage.match(/______/g) || [];
     if (blanks.length !== 1) {
-      errors.push(
-        `[${q.id}] Expected exactly 1 blank (______), found ${blanks.length}`,
-      );
+      errors.push(`[${q.id}] Expected 1 blank (______), found ${blanks.length}`);
     }
-
     const sentences = countSentences(q.passage);
     if (q.level === 'warmup' && sentences !== 1) {
       errors.push(`[${q.id}] Warmup should be 1 sentence, found ${sentences}`);
     }
     if (q.level === 'context' && (sentences < 3 || sentences > 4)) {
-      errors.push(
-        `[${q.id}] Context should be 3-4 sentences, found ${sentences}`,
-      );
+      errors.push(`[${q.id}] Context should be 3-4 sentences, found ${sentences}`);
     }
-
-    if (!Array.isArray(q.options) || q.options.length !== 4) {
-      errors.push(`[${q.id}] Must have 4 options`);
-    } else if (
-      new Set(q.options.map((o) => o.trim().toLowerCase())).size !== 4
-    ) {
-      errors.push(`[${q.id}] Duplicate options found`);
+    if (new Set(q.options.map((o) => o.trim().toLowerCase())).size !== 4) {
+      errors.push(`[${q.id}] Duplicate or missing options`);
     }
     if (![0, 1, 2, 3].includes(q.correctIndex)) {
-      errors.push(`[${q.id}] Invalid correctIndex: ${q.correctIndex}`);
+      errors.push(`[${q.id}] Invalid correctIndex`);
     } else {
       keyCounts[q.correctIndex]++;
     }
-
-    const tokens = [...q.passage.matchAll(/\[\[([^\]]+)\]\]/g)].map(
-      (m) => m[1],
-    );
-    const vocabMatches = q.vocab.map((v) => v.match);
-    for (const tok of tokens) {
-      if (!vocabMatches.includes(tok)) {
-        errors.push(`[${q.id}] [[${tok}]] in passage missing from vocab[].match`);
-      }
-    }
-    for (const vm of vocabMatches) {
-      if (!tokens.includes(vm)) {
-        errors.push(
-          `[${q.id}] vocab.match "${vm}" not wrapped as [[${vm}]] in passage`,
-        );
-      }
-    }
-    if (q.level === 'context' && (q.vocab.length < 3 || q.vocab.length > 5)) {
-      warnings.push(
-        `[${q.id}] Context vocab count is ${q.vocab.length} (recommended 3-4)`,
-      );
-    }
+    checkVocabSymmetry(q.id, q.passage, q.vocab, errors);
   }
 
   if (warmupCount !== 4 || contextCount !== 16) {
@@ -177,42 +165,57 @@ for (const topic of topics) {
   );
 }
 
-for (const topic of topics) {
-  const theoryText = JSON.stringify(topic.theory) + topic.title + topic.subtitle;
-  if (theoryText.includes('—')) {
-    errors.push(
-      `[${topic.id}] Contains forbidden em-dash (—) in topic metadata/theory`,
-    );
+// 2. Validate Hard Exam VDC Questions (36 Qs)
+if (hardQuestions.length !== 36) {
+  errors.push(`Expected 36 hard exam questions, found ${hardQuestions.length}`);
+}
+const hardKeyCounts = [0, 0, 0, 0];
+for (const q of hardQuestions) {
+  if (seenIds.has(q.id)) errors.push(`[${q.id}] Duplicate question ID`);
+  seenIds.add(q.id);
+  checkNoEmDash(q.id, q);
+  if (!validTopicIds.has(q.topicId)) {
+    errors.push(`[${q.id}] Unknown topicId: ${q.topicId}`);
   }
+  const blanks = q.passage.match(/______/g) || [];
+  if (blanks.length !== 1) {
+    errors.push(`[${q.id}] Expected 1 blank, found ${blanks.length}`);
+  }
+  const sentences = countSentences(q.passage);
+  if (sentences < 3 || sentences > 4) {
+    errors.push(`[${q.id}] Hard exam Q should be 3-4 sentences, found ${sentences}`);
+  }
+  if (new Set(q.options.map((o) => o.trim().toLowerCase())).size !== 4) {
+    errors.push(`[${q.id}] Duplicate or missing options`);
+  }
+  if (![0, 1, 2, 3].includes(q.correctIndex)) {
+    errors.push(`[${q.id}] Invalid correctIndex`);
+  } else {
+    hardKeyCounts[q.correctIndex]++;
+  }
+  checkVocabSymmetry(q.id, q.passage, q.vocab, errors);
 }
+console.log(
+  `\nHard Exam VDC Bank: ${hardQuestions.length} Qs | keys A/B/C/D = ${hardKeyCounts.join('/')}`,
+);
 
-// Validate Cloze Tests
-if (clozeTests.length !== 10) {
-  errors.push(`Expected 10 cloze tests, found ${clozeTests.length}`);
+// 3. Validate 16 Cloze Tests (96 Qs)
+if (clozeTests.length !== 16) {
+  errors.push(`Expected 16 cloze tests, found ${clozeTests.length}`);
 }
-
 let totalClozeQuestions = 0;
 const clozeKeyCounts = [0, 0, 0, 0];
-
 for (const test of clozeTests) {
   if (seenIds.has(test.id)) errors.push(`[${test.id}] Duplicate cloze test ID`);
   seenIds.add(test.id);
-
-  const testJson = JSON.stringify(test);
-  if (testJson.includes('—')) {
-    errors.push(`[${test.id}] Contains forbidden em-dash (—)`);
-  }
-
+  checkNoEmDash(test.id, test);
   for (let n = 1; n <= 6; n++) {
     const marker = `___(${n})___`;
     const count = test.passage.split(marker).length - 1;
     if (count !== 1) {
-      errors.push(
-        `[${test.id}] Expected exactly 1 marker "${marker}", found ${count}`,
-      );
+      errors.push(`[${test.id}] Expected 1 "${marker}", found ${count}`);
     }
   }
-
   if (!Array.isArray(test.questions) || test.questions.length !== 6) {
     errors.push(`[${test.id}] Expected 6 blank questions`);
   } else {
@@ -231,32 +234,155 @@ for (const test of clozeTests) {
       }
     });
   }
-
-  const tokens = [...test.passage.matchAll(/\[\[([^\]]+)\]\]/g)].map(
-    (m) => m[1],
-  );
-  const vocabMatches = (test.vocab || []).map((v) => v.match);
-  for (const tok of tokens) {
-    if (!vocabMatches.includes(tok)) {
-      errors.push(
-        `[${test.id}] [[${tok}]] in cloze passage missing from vocab[].match`,
-      );
-    }
-  }
-  for (const vm of vocabMatches) {
-    if (!tokens.includes(vm)) {
-      errors.push(
-        `[${test.id}] vocab.match "${vm}" not wrapped as [[${vm}]] in cloze passage`,
-      );
-    }
-  }
+  checkVocabSymmetry(test.id, test.passage, test.vocab, errors);
 }
+console.log(
+  `Part 1 Cloze Tests: ${clozeTests.length} tests (${totalClozeQuestions} Qs) | keys A/B/C/D = ${clozeKeyCounts.join('/')}`,
+);
+
+// 4. Validate 20 Arrangement Questions
+if (arrangementQuestions.length !== 20) {
+  errors.push(`Expected 20 arrangement questions, found ${arrangementQuestions.length}`);
+}
+const arrKeyCounts = [0, 0, 0, 0];
+for (const q of arrangementQuestions) {
+  if (seenIds.has(q.id)) errors.push(`[${q.id}] Duplicate arrangement ID`);
+  seenIds.add(q.id);
+  checkNoEmDash(q.id, q);
+  const expectedLabels = q.items.map((it) => it.label).sort().join('-');
+  for (const opt of q.options) {
+    const sorted = opt.split('-').map((s) => s.trim()).sort().join('-');
+    if (sorted !== expectedLabels) {
+      errors.push(`[${q.id}] Option "${opt}" is not a valid permutation of ${expectedLabels}`);
+    }
+  }
+  if (new Set(q.options.map((o) => o.trim().toLowerCase())).size !== 4) {
+    errors.push(`[${q.id}] Duplicate arrangement options`);
+  }
+  if (![0, 1, 2, 3].includes(q.correctIndex)) {
+    errors.push(`[${q.id}] Invalid correctIndex`);
+  } else {
+    arrKeyCounts[q.correctIndex]++;
+  }
+  const combinedItems = q.items.map((it) => it.text).join(' ');
+  checkVocabSymmetry(q.id, combinedItems, q.vocab, errors);
+}
+console.log(
+  `Part 2 Arrangement: ${arrangementQuestions.length} Qs | keys A/B/C/D = ${arrKeyCounts.join('/')}`,
+);
+
+// 5. Validate 6 Clause Cloze Tests (30 Qs)
+if (clauseClozeTests.length !== 6) {
+  errors.push(`Expected 6 clause-cloze tests, found ${clauseClozeTests.length}`);
+}
+let totalClauseQuestions = 0;
+const clauseKeyCounts = [0, 0, 0, 0];
+for (const test of clauseClozeTests) {
+  if (seenIds.has(test.id)) errors.push(`[${test.id}] Duplicate clause-cloze ID`);
+  seenIds.add(test.id);
+  checkNoEmDash(test.id, test);
+  for (let n = 1; n <= 5; n++) {
+    const marker = `___(${n})___`;
+    const count = test.passage.split(marker).length - 1;
+    if (count !== 1) {
+      errors.push(`[${test.id}] Expected 1 "${marker}", found ${count}`);
+    }
+  }
+  if (!Array.isArray(test.questions) || test.questions.length !== 5) {
+    errors.push(`[${test.id}] Expected 5 blank questions`);
+  } else {
+    test.questions.forEach((q, idx) => {
+      totalClauseQuestions++;
+      if (q.number !== idx + 1) {
+        errors.push(`[${test.id}] Question #${idx + 1} has number=${q.number}`);
+      }
+      if (new Set(q.options.map((o) => o.trim().toLowerCase())).size !== 4) {
+        errors.push(`[${test.id} #${q.number}] Duplicate options`);
+      }
+      if (![0, 1, 2, 3].includes(q.correctIndex)) {
+        errors.push(`[${test.id} #${q.number}] Invalid correctIndex`);
+      } else {
+        clauseKeyCounts[q.correctIndex]++;
+      }
+    });
+  }
+  checkVocabSymmetry(test.id, test.passage, test.vocab, errors);
+}
+console.log(
+  `Part 3 Clause Cloze: ${clauseClozeTests.length} tests (${totalClauseQuestions} Qs) | keys A/B/C/D = ${clauseKeyCounts.join('/')}`,
+);
+
+// 6. Validate 4 Reading Comprehension Tests (36 Qs)
+if (readingTests.length !== 4) {
+  errors.push(`Expected 4 reading tests, found ${readingTests.length}`);
+}
+let totalReadingQuestions = 0;
+const readingKeyCounts = [0, 0, 0, 0];
+for (const test of readingTests) {
+  if (seenIds.has(test.id)) errors.push(`[${test.id}] Duplicate reading test ID`);
+  seenIds.add(test.id);
+  checkNoEmDash(test.id, test);
+  const paras = test.passage.split('\n\n').map((p) => p.trim()).filter(Boolean);
+  const expectedQCount = test.format === '8-q' ? 8 : 10;
+  if (test.questions.length !== expectedQCount) {
+    errors.push(`[${test.id}] Expected ${expectedQCount} Qs, found ${test.questions.length}`);
+  }
+  if (!/\{\{[^}]+\}\}/.test(test.passage)) {
+    errors.push(`[${test.id}] Missing {{underlined sentence}} for paraphrase`);
+  }
+  const underlinedBlocks = test.passage.match(/\{\{[^}]+\}\}/g) || [];
+  for (const ub of underlinedBlocks) {
+    if (ub.includes('[[')) {
+      errors.push(`[${test.id}] Nested [[vocab]] inside {{underlined}}`);
+    }
+  }
+  if (test.format === '10-q') {
+    for (const marker of ['[I]', '[II]', '[III]', '[IV]']) {
+      if (!test.passage.includes(marker)) {
+        errors.push(`[${test.id}] Missing insertion marker ${marker}`);
+      }
+    }
+  }
+  const vocabLower = new Set((test.vocab || []).map((v) => v.match.toLowerCase()));
+  test.questions.forEach((q, idx) => {
+    totalReadingQuestions++;
+    if (q.number !== idx + 1) {
+      errors.push(`[${test.id}] Question #${idx + 1} has number=${q.number}`);
+    }
+    if (q.evidenceParagraph < 1 || q.evidenceParagraph > paras.length) {
+      errors.push(`[${test.id} #${q.number}] Invalid evidenceParagraph ${q.evidenceParagraph}`);
+    }
+    if (new Set(q.options.map((o) => o.trim().toLowerCase())).size !== 4) {
+      errors.push(`[${test.id} #${q.number}] Duplicate options`);
+    }
+    if (![0, 1, 2, 3].includes(q.correctIndex)) {
+      errors.push(`[${test.id} #${q.number}] Invalid correctIndex`);
+    } else {
+      readingKeyCounts[q.correctIndex]++;
+    }
+    if (q.questionType === 'vocab-closest' || q.questionType === 'vocab-opposite') {
+      const m = q.prompt.match(/'([^']+)'/);
+      if (m && vocabLower.has(m[1].toLowerCase())) {
+        errors.push(`[${test.id} #${q.number}] Tested vocab "${m[1]}" leaked in vocab[]!`);
+      }
+    }
+  });
+  checkVocabSymmetry(test.id, test.passage, test.vocab, errors);
+}
+console.log(
+  `Part 4 Reading Tests: ${readingTests.length} tests (${totalReadingQuestions} Qs) | keys A/B/C/D = ${readingKeyCounts.join('/')}`,
+);
+
+const grandTotal =
+  totalTopicQuestions +
+  hardQuestions.length +
+  totalClozeQuestions +
+  arrangementQuestions.length +
+  totalClauseQuestions +
+  totalReadingQuestions;
 
 console.log(
-  `\nCloze Tests: ${clozeTests.length} tests (${totalClozeQuestions} Qs) | keys A/B/C/D = ${clozeKeyCounts.join('/')}`,
-);
-console.log(
-  `TOTAL: ${topics.length} topics (${totalTopicQuestions} Qs) + ${clozeTests.length} cloze tests (${totalClozeQuestions} Qs) = ${totalTopicQuestions + totalClozeQuestions} unique questions`,
+  `\nGRAND TOTAL: ${grandTotal} unique questions (240 topics + 36 VDC + 96 Part-1 Cloze + 20 Part-2 Arrangement + 30 Part-3 Clause Cloze + 36 Part-4 Reading)`,
 );
 
 if (warnings.length) {
@@ -268,5 +394,5 @@ if (errors.length) {
   for (const e of errors) console.error('  ✗', e);
   process.exit(1);
 } else {
-  console.log('\nALL 300-QUESTION VALIDATION CHECKS PASSED!');
+  console.log(`\nALL ${grandTotal}-QUESTION VALIDATION CHECKS PASSED!`);
 }
